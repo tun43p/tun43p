@@ -65,7 +65,7 @@ alias tf="terraform"
 
 # Go to work directories
 alias etc="cd $HOME/Documents/Forge/etc"
-alias src="cd $HOME/Documents/Forge/src"
+alias src="cd $HOME/Documents/Code"
 alias cloud="cd '$ICLOUD_DRIVE'/Documents"
 
 # Reload zsh alias

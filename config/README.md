@@ -13,7 +13,8 @@ Dotfiles for my macOS environment.
 ## Download
 
 ```bash
-git clone https://github.com/tun43p/dotfiles.git
+git clone https://github.com/tun43p/tun43p.git ~/Documents/Code/github.com/tun43p/tun43p
+zsh ~/Documents/Code/github.com/tun43p/tun43p/config/setup.sh
 ```
 
 ## Authors

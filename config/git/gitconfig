@@ -1,6 +1,6 @@
 [core]
 	editor = nvim 
-  hooksPath = "~/Documents/Forge/src/github.com/tun43p/dotfiles/git/hooks"
+  hooksPath = "~/Documents/Code/github.com/tun43p/tun43p/config/git/hooks"
 
 [init]
 	defaultBranch = main
@@ -26,15 +26,15 @@
 	process = git-lfs filter-process
 	required = true
 
-[includeIf "gitdir:~/Documents/Forge/src/localhost/"]
-	path = "~/Documents/Forge/src/github.com/tun43p/dotfiles/git/conf.d/default"
+[includeIf "gitdir:~/Documents/Code/localhost/"]
+	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
 
-[includeIf "gitdir:~/Documents/Forge/src/github.com/"]
-	path = "~/Documents/Forge/src/github.com/tun43p/dotfiles/git/conf.d/default"
+[includeIf "gitdir:~/Documents/Code/github.com/"]
+	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
 
-[includeIf "gitdir:~/Documents/Forge/src/gitlab.com/"]
-	path = "~/Documents/Forge/src/github.com/tun43p/dotfiles/git/conf.d/default"
+[includeIf "gitdir:~/Documents/Code/gitlab.com/"]
+	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
 
-[includeIf "gitdir:~/Documents/Forge/src/gitlab.innolab.fr/"]
-	path = "~/Documents/Forge/src/github.com/tun43p/dotfiles/git/conf.d/bouyguestelecom"
+[includeIf "gitdir:~/Documents/Code/gitlab.innolab.fr/"]
+	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/bouyguestelecom"
 
