@@ -14,6 +14,15 @@ function M.config()
 	vim.g.tpipeline_restore = 1
 	-- hide neovim's own statusline (tpipeline renders it in the tmux bar)
 	vim.opt.laststatus = 0
+	-- lualine.setup() reruns on ColorScheme / OptionSet background and forces laststatus=2;
+	-- scheduled because lualine re-registers its autocmds after ours on every setup
+	local function hide()
+		vim.schedule(function()
+			vim.o.laststatus = 0
+		end)
+	end
+	vim.api.nvim_create_autocmd("ColorScheme", { callback = hide })
+	vim.api.nvim_create_autocmd("OptionSet", { pattern = "background", callback = hide })
 end
 
 return M
