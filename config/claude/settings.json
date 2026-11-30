@@ -5,7 +5,7 @@
   "attribution": {
     "sessionUrl": false
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -64,7 +64,8 @@
     "padding": 0
   },
   "enabledPlugins": {
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {},
   "modelSettings": {
@@ -82,7 +83,7 @@
     }
   },
   "skipWorkflowUsageWarning": true,
-  "theme": "dark-ansi",
+  "theme": "auto",
   "preferredNotifChannel": "auto",
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": false
