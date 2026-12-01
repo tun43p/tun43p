@@ -11,28 +11,13 @@
 [pull]
   rebase = false
 
-[gpg]
-  program = /opt/homebrew/bin/gpg
-
-[commit]
-	gpgSign = true
-
-[tag]
-	gpgSign = true
-
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
 
-[includeIf "gitdir:~/Documents/Code/localhost/"]
-	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
-
 [includeIf "gitdir:~/Documents/Code/github.com/"]
-	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
-
-[includeIf "gitdir:~/Documents/Code/gitlab.com/"]
 	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
 
 [includeIf "gitdir:~/Documents/Code/gitlab.innolab.fr/"]
