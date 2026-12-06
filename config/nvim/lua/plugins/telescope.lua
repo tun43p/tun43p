@@ -62,6 +62,7 @@ function M.config()
 	map("n", "<leader>fd", "<cmd>Telescope diagnostics<cr>", { desc = "Diagnostics" })
 	map("n", "<leader>fk", "<cmd>Telescope keymaps<cr>", { desc = "Keymaps" })
 	map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "LSP symbols" })
+	map("n", "<leader>fS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", { desc = "LSP symbols (project)" })
 	map({ "n", "x" }, "<leader>fw", "<cmd>Telescope grep_string<cr>", { desc = "Grep word under cursor" })
 	map("n", "<leader>gl", "<cmd>Telescope git_commits<cr>", { desc = "Git log" })
 	map("n", "<leader>gs", "<cmd>Telescope git_status<cr>", { desc = "Git status" })
@@ -70,11 +71,6 @@ function M.config()
 	map("n", "<C-r>", function()
 		require("utils.pick_repo").pick_repo()
 	end, { desc = "Pick repo" })
-
-	-- Find and replace
-	map("n", "<leader>fR", function()
-		require("utils.find_and_replace").find_and_replace()
-	end, { desc = "Find and replace" })
 end
 
 return M

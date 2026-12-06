@@ -6,7 +6,38 @@ M.spec = {
 }
 
 function M.config()
+	-- same nesting as explorer.fileNesting.patterns in vscode/settings.json
+	local nesting_rules = {
+		ts = { pattern = "(.+)%.ts$", files = { "%1.js" } },
+		js = { pattern = "(.+)%.js$", files = { "%1.js.map", "%1.min.js", "%1.d.ts" } },
+		jsx = { pattern = "(.+)%.jsx$", files = { "%1.js" } },
+		tsx = { pattern = "(.+)%.tsx$", files = { "%1.ts" } },
+		tsconfig = { pattern = "^tsconfig%.json$", files = { "tsconfig.*.json" } },
+		package = {
+			pattern = "^package%.json$",
+			files = { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" },
+		},
+		pubspec = {
+			pattern = "^pubspec%.yaml$",
+			files = {
+				"pubspec.lock",
+				"pubspec_overrides.yaml",
+				".packages",
+				".flutter-plugins",
+				".flutter-plugins-dependencies",
+				".metadata",
+			},
+		},
+		dart = { pattern = "(.+)%.dart$", files = { "%1.g.dart" } },
+		cargo = { pattern = "^Cargo%.toml$", files = { "Cargo.lock" } },
+	}
+	-- database files nest their journal files (foo.db-wal, foo.db-shm, ...)
+	for _, ext in ipairs({ "sqlite", "db", "sqlite3", "db3", "sdb", "s3db" }) do
+		nesting_rules[ext] = { pattern = "(.+%." .. ext .. ")$", files = { "%1-*" } }
+	end
+
 	require("neo-tree").setup({
+		nesting_rules = nesting_rules,
 		sources = { "filesystem", "buffers", "git_status" },
 		source_selector = {
 			winbar = true,

@@ -6,6 +6,7 @@ M.spec = {
 	{ src = "https://github.com/echasnovski/mini.bufremove" },
 	{ src = "https://github.com/echasnovski/mini.indentscope" },
 	{ src = "https://github.com/echasnovski/mini.cursorword" },
+	{ src = "https://github.com/echasnovski/mini.map" },
 }
 
 function M.config()
@@ -65,6 +66,22 @@ function M.config()
 
 	-- cursorword
 	require("mini.cursorword").setup({ delay = 100 })
+
+	-- map: opened on demand, the floating map would otherwise cover the Claude split on the right
+	local map = require("mini.map")
+	map.setup({
+		-- braille: the default sextant glyphs are in no macOS font
+		symbols = { encode = map.gen_encode_symbols.dot("4x2") },
+		-- winblend > 0 would blend with black instead of the translucent terminal background
+		window = { winblend = 0 },
+		integrations = {
+			map.gen_integration.builtin_search(),
+			map.gen_integration.diagnostic(),
+			map.gen_integration.gitsigns(),
+		},
+	})
+	vim.api.nvim_set_hl(0, "MiniMapNormal", { link = "Normal" })
+	vim.keymap.set("n", "<leader>mm", map.toggle, { desc = "Toggle minimap" })
 end
 
 return M
