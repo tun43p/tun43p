@@ -21,7 +21,6 @@ function M.config()
 		markdown = { "markdownlint" },
 		-- python linting handled by ruff LSP
 		scss = { "eslint_d" },
-		svelte = { "eslint_d" },
 		typescript = { "eslint_d" },
 		typescriptreact = { "eslint_d" },
 		-- yaml linting handled by yamlls LSP

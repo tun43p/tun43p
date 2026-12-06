@@ -2,7 +2,6 @@ local M = {}
 
 M.spec = {
 	{ src = "https://github.com/williamboman/mason.nvim" },
-	{ src = "https://github.com/williamboman/mason-lspconfig.nvim" },
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
 }
 
@@ -48,25 +47,24 @@ function M.config()
 		},
 	})
 
-	require("mason-lspconfig").setup({
-		ensure_installed = {
-			"bashls",
-			"clangd",
-			"cmake",
-			"dockerls",
-			"docker_compose_language_service",
-			"jsonls",
-			"lua_ls",
-			"marksman",
-			"ruff",
-			"rust_analyzer",
-			"ts_ls",
-			"yamlls",
-			"zls",
-		},
-		automatic_enable = {
-			exclude = { "stylua" }, -- via conform, not needed
-		},
+	-- installed by mason-tool-installer (plugins/conform.lua): keep both lists in sync
+	vim.lsp.enable({
+		"astro",
+		"bashls",
+		"clangd",
+		"cmake",
+		"dockerls",
+		"docker_compose_language_service",
+		"gopls",
+		"jsonls",
+		"lua_ls",
+		"marksman",
+		"pyright",
+		"ruff",
+		"rust_analyzer",
+		"ts_ls",
+		"yamlls",
+		"zls",
 	})
 
 	vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "LSP Goto Definition" })
@@ -112,20 +110,29 @@ function M.config()
 			vim.keymap.set(
 				"n",
 				"K",
-				vim.lsp.buf.hover,
+				function()
+					vim.lsp.buf.hover({ border = "rounded" })
+				end,
 				vim.tbl_deep_extend("force", opts, { desc = "LSP Hover Documentation" })
 			)
 
 			vim.keymap.set(
 				"i",
 				"<C-k>",
-				vim.lsp.buf.signature_help,
+				function()
+					vim.lsp.buf.signature_help({ border = "rounded" })
+				end,
 				vim.tbl_deep_extend("force", opts, { desc = "LSP Signature Help" })
 			)
 
 			local client = vim.lsp.get_client_by_id(ev.data.client_id)
 			if client and client:supports_method("textDocument/inlayHint") then
 				vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+			end
+
+			-- built-in completion: opens on the server's trigger characters (e.g. "."), <C-y> accepts
+			if client and client:supports_method("textDocument/completion") then
+				vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
 			end
 		end,
 	})

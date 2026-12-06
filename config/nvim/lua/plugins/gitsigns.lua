@@ -56,6 +56,10 @@ function M.config()
 	vim.keymap.set("n", "<leader>gg", function()
 		require("utils.open_lazygit").open_lazygit()
 	end, { desc = "Lazygit" })
+
+	vim.keymap.set({ "n", "v" }, "<leader>gb", function()
+		require("utils.open_in_browser").open_in_browser()
+	end, { desc = "Open in browser" })
 end
 
 return M

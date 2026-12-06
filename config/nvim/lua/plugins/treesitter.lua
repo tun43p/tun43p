@@ -27,7 +27,6 @@ function M.config()
 		"regex",
 		"rust",
 		"scss",
-		"svelte",
 		"toml",
 		"tsx",
 		"typescript",
@@ -59,6 +58,13 @@ function M.config()
 					ts.install(missing)
 				end
 			end)
+		end,
+	})
+
+	-- Highlight with treesitter wherever a parser is installed (Neovim only does it for a few filetypes)
+	vim.api.nvim_create_autocmd("FileType", {
+		callback = function(args)
+			pcall(vim.treesitter.start, args.buf)
 		end,
 	})
 

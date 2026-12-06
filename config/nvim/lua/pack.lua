@@ -3,15 +3,13 @@ local M = {}
 
 -- List of plugin modules to load (in order — colorscheme first, then UI, then LSP)
 local plugin_modules = {
-	"dim",
+	"vesper",
 	"_deps",
 	"which-key",
 	"neo-tree",
 	"telescope",
-	"noice",
 	"nvim-tmux-navigation",
 	"gitsigns",
-	"gitlinker",
 	"bufferline",
 	"lualine",
 	"vim-tpipeline",
@@ -21,11 +19,9 @@ local plugin_modules = {
 	"lsp",
 	"conform",
 	"lint",
-	"trouble",
 	"todo-comments",
+	"claudecode",
 	"render-markdown",
-	"vimwiki",
-	"image",
 }
 
 function M.setup()

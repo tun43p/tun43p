@@ -2,16 +2,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "  "
 
--- use the terminal's 16-color palette (theme lives in the terminal only)
-vim.o.termguicolors = false
-
--- follow terminal light/dark switches: nvim only asks the terminal for its background
--- color (OSC 11) at startup, so re-ask every 3s; the built-in TermResponse handler
--- then updates 'background' (setting the same value is a no-op for highlights)
-vim.uv.new_timer():start(3000, 3000, vim.schedule_wrap(function()
-	vim.api.nvim_ui_send("\027]11;?\007")
-end))
-
 -- set highlight on search
 vim.o.hlsearch = true
 
@@ -48,11 +38,21 @@ vim.o.ttimeoutlen = 0
 -- set completeopt to have a better completion experience
 vim.o.completeopt = "menuone,noselect"
 
+-- built-in completion as you type: LSP (omnifunc) first, then words from open buffers; <C-y> accepts
+vim.o.autocomplete = true
+vim.o.complete = "o,.,w,b"
+
 -- don't show modes
 vim.opt.showmode = false
 
--- hide cmdline when not in use (noice handles it via popup)
+-- hide cmdline when not in use
 vim.opt.cmdheight = 0
+
+-- experimental built-in message/cmdline UI: no "Press ENTER", messages go to a corner with cmdheight=0
+local ok_ui2, ui2 = pcall(require, "vim._core.ui2")
+if ok_ui2 then
+	ui2.enable({})
+end
 
 -- open splits on the right and below
 vim.opt.splitbelow = true
@@ -90,6 +90,10 @@ vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_node_provider = 0
 vim.g.loaded_python3_provider = 0
+
+-- built-in opt plugins: :Undotree and :DiffTool
+vim.cmd.packadd("nvim.undotree")
+vim.cmd.packadd("nvim.difftool")
 
 -- auto enter terminal mode when switching to a terminal buffer
 vim.api.nvim_create_autocmd({ "BufEnter", "TermOpen" }, {

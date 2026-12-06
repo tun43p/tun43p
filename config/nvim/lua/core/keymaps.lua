@@ -97,3 +97,6 @@ vim.keymap.set("n", "<leader>rc", function()
 	vim.cmd("source " .. vim.fn.stdpath("config") .. "/init.lua")
 	vim.notify("Neovim config reloaded!", vim.log.levels.INFO)
 end, { desc = "Reload config" })
+
+-- message history
+vim.keymap.set("n", "<leader>nh", "<cmd>messages<cr>", { desc = "Message history" })

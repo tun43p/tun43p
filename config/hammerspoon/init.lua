@@ -1,9 +1,9 @@
--- Launch kitty
+-- Launch Terminal
 hs.hotkey.bind({ "ctrl", "alt", "cmd" }, "k", function()
-	local app = hs.application.get("kitty")
+	local app = hs.application.get("Terminal")
 
 	if not app then
-		hs.application.launchOrFocus("kitty")
+		hs.application.launchOrFocus("Terminal")
 		hs.timer.doAfter(0.1, function()
 			hs.eventtap.keyStroke({ "cmd" }, "n")
 		end)
@@ -23,10 +23,10 @@ end)
 
 -- Launch Neovim
 hs.hotkey.bind({ "ctrl", "alt", "cmd" }, "n", function()
-	local app = hs.application.get("kitty")
+	local app = hs.application.get("Terminal")
 
 	if not app then
-		hs.application.launchOrFocus("kitty")
+		hs.application.launchOrFocus("Terminal")
 		hs.timer.doAfter(0.1, function()
 			hs.eventtap.keyStroke({ "cmd" }, "n")
 			hs.timer.doAfter(0.1, function()
@@ -49,10 +49,10 @@ end)
 
 -- Launch Wiki
 hs.hotkey.bind({ "ctrl", "alt", "cmd" }, "w", function()
-	local app = hs.application.get("kitty")
+	local app = hs.application.get("Terminal")
 
 	if not app then
-		hs.application.launchOrFocus("kitty")
+		hs.application.launchOrFocus("Terminal")
 		hs.timer.doAfter(0.1, function()
 			hs.eventtap.keyStroke({ "cmd" }, "n")
 			hs.timer.doAfter(0.1, function()

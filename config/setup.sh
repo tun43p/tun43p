@@ -7,7 +7,6 @@ typeset -A links=(
     "$HOME/.claude.json" "claude.json"
     "$HOME/.gitconfig" "git/gitconfig"
     "$HOME/.hammerspoon" "hammerspoon"
-    "$HOME/.config/kitty" "kitty"
     "$HOME/Library/Application Support/lazygit" "lazygit"
     "$HOME/.config/nvim" "nvim"
     "$HOME/.tmux.conf" "tmux/tmux.conf"
