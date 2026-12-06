@@ -12,7 +12,7 @@ help() {
 
     echo "GPG Utils"
     echo ""
-    echo "Usage: gpgg <help | list | config>"
+    echo "Usage: gpgctl <help | list | config>"
     echo ""
     echo "Commands:"
     echo "  help, h      Show this help"
@@ -28,7 +28,7 @@ help_config() {
 
     echo "GPG Utils"
     echo ""
-    echo "Usage: gpgg config <touchid | tty>"
+    echo "Usage: gpgctl config <touchid | tty>"
     echo ""
     echo "Commands:"
     echo "  touchid    Use pinentry-touchid"

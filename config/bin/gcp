@@ -9,7 +9,7 @@ help() {
 
     echo "Google Cloud Utils" 
     echo ""
-    echo "Usage: gc <help | login | project>"
+    echo "Usage: gcp <help | login | project>"
     echo ""
     echo "Commands:"
     echo "  help, h        Show this help"
@@ -25,7 +25,7 @@ help_login() {
 
   echo "Google Cloud Login Utils"
   echo ""
-  echo "Usage: gc login <connect | c>"
+  echo "Usage: gcp login <connect | c>"
   echo ""
   echo "Commands:"
   echo "  help, h        Show this help"

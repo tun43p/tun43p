@@ -3,3 +3,6 @@
 
 *.env*
 !.env.example
+
+# whisper models used by config/bin/transcribe (1.6 GB)
+/models/
