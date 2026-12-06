@@ -147,6 +147,12 @@
 
   "zig.zls.enabled": "on",
 
+  "[swift]": {
+    "editor.defaultFormatter": "swiftlang.swift-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+  },
+
   "[luau]": {
     "editor.defaultFormatter": "JohnnyMorganz.stylua",
     "editor.formatOnSave": true,
@@ -195,8 +201,9 @@
 
   "markdownlint.config": {
     "default": true,
-    "MD041": false,
+    "MD033": false,
     "MD036": false,
+    "MD041": false,
   },
 
   "vim.handleKeys": {
