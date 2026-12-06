@@ -3,14 +3,11 @@
 DOTFILES="$HOME/Documents/Code/github.com/tun43p/tun43p/config"
 
 typeset -A links=(
-    "$HOME/.claude" "claude"
-    "$HOME/.claude.json" "claude.json"
     "$HOME/.gitconfig" "git/gitconfig"
     "$HOME/.hammerspoon" "hammerspoon"
     "$HOME/Library/Application Support/lazygit" "lazygit"
     "$HOME/.config/nvim" "nvim"
     "$HOME/.tmux.conf" "tmux/tmux.conf"
-    "$HOME/Library/Application Support/Code/User/settings.json" "vscode/settings.json"
     "$HOME/.zshrc" "zsh/zshrc"
     "$HOME/.zshenv" "zsh/zshenv"
 )

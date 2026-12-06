@@ -6,7 +6,7 @@ M.spec = {
 }
 
 function M.config()
-	-- same nesting as explorer.fileNesting.patterns in vscode/settings.json
+	-- file nesting: generated and related files fold under their main file
 	local nesting_rules = {
 		ts = { pattern = "(.+)%.ts$", files = { "%1.js" } },
 		js = { pattern = "(.+)%.js$", files = { "%1.js.map", "%1.min.js", "%1.d.ts" } },

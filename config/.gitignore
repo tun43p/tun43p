@@ -9,27 +9,12 @@ local/
 *.bak*
 *-bak/
 
-
-claude/*
-claude.json
-
-!claude/settings.json
-!claude/CLAUDE.md
-!claude/RTK.md
-!claude/*.sh
-!claude/hooks/
-!claude/hooks/**
-!claude/commands/
-!claude/commands/**
-!claude/agents/
-!claude/agents/**
-!claude/scripts/
-!claude/scripts/**
-
 git/conf.d/
+
 lazygit/state.yml
 lazygit/state.yml.lock
 lazygit/github_pull_requests.json
+
 models/
 zsh/zshenv
 
