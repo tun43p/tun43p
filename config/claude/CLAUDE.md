@@ -4,6 +4,7 @@
 
 - Be extremely concise. Sacrifice grammar for the sake of concision.
 - All code and documentation must be written in English. Never use a language other than English.
+- If a project doesn’t require a specific language or framework, always prioritise Rust. For example, if you want to build a trading bot, start with Rust; but if you want to build a personal assistant for Mac, start with Swift.
 
 ## Git Conventions
 

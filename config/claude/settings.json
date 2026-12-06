@@ -86,5 +86,6 @@
   "theme": "auto",
   "preferredNotifChannel": "auto",
   "switchModelsOnFlag": true,
-  "remoteControlAtStartup": false
+  "remoteControlAtStartup": false,
+  "agentPushNotifEnabled": true
 }
