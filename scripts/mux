@@ -1,66 +1,83 @@
 #!/bin/sh
 # tmux session manager with fzf and zoxide
 
-if [ -z "$1" ]; then
-  session=$(tmux list-sessions -F '#S' 2>/dev/null | fzf --prompt='session: ' --height=20%)
-  [ -z "$session" ] && exit 0
+tab=$(printf '\t')
+
+usage() {
+  echo "Usage: mux [<folder> | -d <session> | -h]"
+  echo "  mux               pick an open session or a git project known to zoxide"
+  echo "  mux <folder>      open the folder (zoxide query) in its tmux session, created if missing"
+  echo "  mux -d <session>  kill the session"
+}
+
+# one "<kind><tab><name>" line per entry: open sessions first, then projects
+list() {
+  # the tab is added by sed: tmux replaces tabs with "_" in its own output
+  tmux list-sessions -F '#S' 2>/dev/null | sed "s/^/session${tab}/"
+  # zoxide remembers every folder ever visited (/, ~/Library, ...): keep git repositories only
+  zoxide query -l 2>/dev/null | while IFS= read -r folder; do
+    [ -e "$folder/.git" ] && printf 'folder%s%s\n' "$tab" "$folder"
+  done | sed "s|${tab}$HOME/|${tab}~/|"
+}
+
+# $1 = session, $2 = folder used to create the session when it does not exist
+open() {
+  # "=" asks tmux for the exact name: without it "api" also matches "api-v2"
+  if ! tmux has-session -t "=$1" 2>/dev/null; then
+    [ -n "$2" ] || { echo "Session $1 not found" >&2; exit 1; }
+    tmux new-session -d -s "$1" -c "$2" || exit 1
+  fi
+
   if [ -n "$TMUX" ]; then
-      tmux switch-client -t "$session"
+    tmux switch-client -t "=$1"
   else
-      tmux attach -t "$session"
+    tmux attach-session -t "=$1"
   fi
-  exit 0
-fi
+}
 
-if [ "$1" = "-h" ]; then
-  echo "Usage: mux <folder> | mux -l | mux -d <session> | mux -h"
-  echo "mux will list all tmux sessions"
-  echo "mux <folder> will open the folder in a new tmux session"
-  echo "mux -d <session> will kill the session"
-  exit 0
-fi
+open_folder() {
+  # tmux turns "." and ":" into "_" in session names: do it first so we look up the real name
+  # shortcut: two folders with the same basename share one session; name by parent/basename if that ever bites
+  open "$(basename "$1" | tr '.:' '__')" "$1"
+}
 
-SESSIONS=$(tmux list-sessions 2>/dev/null | cut -d: -f1)
+case "$1" in
+  -h)
+    usage
+    ;;
+  -d)
+    [ -n "$2" ] || { echo "Usage: mux -d <session>" >&2; exit 1; }
+    tmux kill-session -t "=$2" && echo "Session $2 killed"
+    ;;
+  --list)
+    # internal: reloads the picker after ctrl-x / ctrl-r
+    list
+    ;;
+  --rename)
+    # internal: the picker's ctrl-r; on a folder line there is no session to rename
+    tmux has-session -t "=$2" 2>/dev/null || exit 0
+    printf 'Rename "%s" to: ' "$2"
+    read -r name
+    [ -z "$name" ] || tmux rename-session -t "=$2" "$name"
+    ;;
+  "")
+    # --nth=2: typing filters on the name, not on the "session"/"folder" label
+    selection=$(list | fzf --prompt='session: ' --delimiter="$tab" --nth=2 \
+      --header='enter: open | ctrl-x: kill session | ctrl-r: rename session' \
+      --bind="ctrl-x:execute-silent(tmux kill-session -t ={2})+reload('$0' --list)" \
+      --bind="ctrl-r:execute('$0' --rename {2})+reload('$0' --list)") || exit 0
 
-if [ "$1" = "-d" ]; then
-  if [ -z "$2" ]; then
-    echo "Usage: mux -d <session>"
-    exit 1
-  fi
-
-  SESSION=$2
-  if ! echo $SESSIONS | grep -q $SESSION; then
-    echo "Session $SESSION not found"
-    exit 1
-  fi
-
-  tmux kill-session -t $SESSION
-  echo "Session $SESSION killed"
-  exit 0
-fi
-
-ZOXIDE_RESULT=$(zoxide query $1)
-
-if [ -z "$ZOXIDE_RESULT" ]; then
-  exit 0
-fi
-
-FOLDER=$(basename $ZOXIDE_RESULT)
-SESSION=$(tmux list-sessions 2>/dev/null | grep "$FOLDER" | cut -d: -f1)
-
-if [ -z "$TMUX" ]; then
-  if [ -z "$SESSION" ]; then
-    cd $ZOXIDE_RESULT
-    tmux new-session -s $FOLDER
-  else
-    tmux attach -t $SESSION
-  fi
-else
-  if [ -z "$SESSION" ]; then
-    cd $ZOXIDE_RESULT
-    tmux new-session -d -s $FOLDER
-    tmux switch-client -t $FOLDER
-  else
-    tmux switch-client -t $SESSION
-  fi
-fi
+    name=${selection#*"$tab"}
+    case "$selection" in
+      "session$tab"*) open "$name" ;;
+      *) case "$name" in
+           "~/"*) open_folder "$HOME/${name#"~/"}" ;;
+           *) open_folder "$name" ;;
+         esac ;;
+    esac
+    ;;
+  *)
+    folder=$(zoxide query -- "$@") || exit 1
+    open_folder "$folder"
+    ;;
+esac
