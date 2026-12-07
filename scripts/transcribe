@@ -10,7 +10,7 @@ fi
 
 video="$1"
 lang="${2:-fr}"
-models="$(cd "$(dirname "$0")/../../models" && pwd)"
+models="$(cd "$(dirname "$0")/../models" && pwd)"
 # ponytail: model resolved from this script's dir; override with MODEL=... if symlinked elsewhere
 MODEL="${MODEL:-$models/ggml-large-v3-turbo.bin}"
 VAD="$models/ggml-silero-v5.1.2.bin"

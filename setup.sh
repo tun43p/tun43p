@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 
-DOTFILES="$HOME/Documents/Code/github.com/tun43p/tun43p/config"
+RIG="$HOME/Documents/Code/github.com/tun43p/tun43p"
 
 typeset -A links=(
     "$HOME/.gitconfig" "git/gitconfig"
@@ -14,7 +14,7 @@ typeset -A links=(
 
 for target src in ${(kv)links}; do
     echo "Linking $target -> $src..."
-    rm -rf -- "$target" && ln -sf "$DOTFILES/$src" "$target"
+    rm -rf -- "$target" && ln -sf "$RIG/config/$src" "$target"
 done
 
 echo "Done!"

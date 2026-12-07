@@ -17,7 +17,7 @@ function M.config()
 			vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { buffer = args.buf, desc = "Claude: normal mode" })
 			vim.keymap.set("t", "<C-q>", "<Esc>", { buffer = args.buf, desc = "Claude: send Escape" })
 			-- same Alt keys as normal mode (plugins/nvim-tmux-navigation.lua) to leave the Claude terminal
-			for key, dir in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+			for key, dir in pairs({ h = "Left", j = "Down", k = "Up", l = "Right", Left = "Left", Down = "Down", Up = "Up", Right = "Right" }) do
 				vim.keymap.set("t", "<A-" .. key .. ">", "<cmd>TmuxNavigate" .. dir .. "<cr>", { buffer = args.buf })
 			end
 		end,

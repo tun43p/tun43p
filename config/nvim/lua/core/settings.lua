@@ -104,7 +104,7 @@ vim.api.nvim_create_autocmd({ "BufEnter", "TermOpen" }, {
 	end,
 })
 
--- change cwd to the argument passed to nvim (e.g. `nvim $DOTS`)
+-- change cwd to the argument passed to nvim (e.g. `nvim $RIG`)
 vim.api.nvim_create_autocmd("VimEnter", {
 	callback = function()
 		local arg = vim.fn.argv(0)

@@ -1,7 +1,7 @@
 local function pick_repo()
-	local code_dir = os.getenv("CODE")
+	local code_dir = os.getenv("DEV")
 	if not code_dir then
-		vim.notify("$CODE is not set", vim.log.levels.ERROR)
+		vim.notify("$DEV is not set", vim.log.levels.ERROR)
 		return
 	end
 
