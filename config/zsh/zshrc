@@ -64,9 +64,8 @@ alias del="trash"
 alias tf="terraform"
 
 # Go to work directories
-alias etc="cd $HOME/Documents/Forge/etc"
-alias src="cd $HOME/Documents/Code"
-alias cloud="cd '$ICLOUD_DRIVE'/Documents"
+alias dev="cd $DEV"
+alias cloud="cd '$CLOUD'/Documents"
 
 # Reload zsh alias
 alias reload='exec zsh'
@@ -75,8 +74,7 @@ alias reload='exec zsh'
 alias vim='nvim'
 
 # Edit directories with neovim
-alias dots="nvim $DOTS"
-alias wiki="nvim $HOME/.wiki"
+alias rig="nvim $RIG"
 
 # macOS specific aliases
 if [[ "$OSTYPE" == "darwin"* ]]; then
