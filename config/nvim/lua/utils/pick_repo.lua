@@ -34,6 +34,8 @@ local function list()
 		return
 	end
 
+	-- to also list git worktrees and submodules (their .git is a file, not a directory), use this line instead:
+	-- local result = vim.fn.systemlist({ "fd", "--hidden", "--type", "d", "--type", "f", "--glob", ".git", code_dir })
 	local result = vim.fn.systemlist({ "fd", "--hidden", "--type", "d", "--glob", ".git", code_dir })
 	if vim.v.shell_error ~= 0 then
 		vim.notify("fd failed", vim.log.levels.ERROR)
