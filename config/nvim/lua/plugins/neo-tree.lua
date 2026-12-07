@@ -59,6 +59,13 @@ function M.config()
 		window = { position = "left", width = 35 },
 		default_component_configs = { indent = { with_markers = true } },
 	})
+	-- files edited outside Neovim (Claude) fire no write event and the git watcher only sees .git: refresh git status like core/settings.lua runs :checktime
+	vim.api.nvim_create_autocmd({ "FocusGained", "TermLeave", "CursorHold" }, {
+		callback = function()
+			local events = require("neo-tree.events")
+			events.fire_event(events.GIT_EVENT)
+		end,
+	})
 	vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "File explorer" })
 end
 
