@@ -41,6 +41,7 @@ typeset -A links=(
     "$HOME/.config/nvim" "nvim"
     "$HOME/.zshrc" "zsh/zshrc"
     "$HOME/.zshenv" "zsh/zshenv"
+    "$HOME/.zprofile" "zsh/zprofile"
 )
 
 for target src in ${(kv)links}; do

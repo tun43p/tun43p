@@ -2,7 +2,6 @@
 
 # Homebrew (macOS) — must come before compinit so its completions are found
 if [[ -d "/opt/homebrew" ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
     FPATH="/opt/homebrew/share/zsh/site-functions:$FPATH"
 fi
 
@@ -25,6 +24,9 @@ setopt EXTENDED_GLOB
 setopt NO_CASE_GLOB
 setopt AUTO_CD
 setopt CORRECT
+
+# GPG variables
+export GPG_TTY=$(tty 2>/dev/null || echo "")
 
 # Source prompt setup
 source "$RIG/config/zsh/zprompt"
