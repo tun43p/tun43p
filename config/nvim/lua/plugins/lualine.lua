@@ -43,6 +43,13 @@ function M.config()
 				},
 			},
 			lualine_x = {
+				-- reminder: every keymap, native or from a plugin, is searchable from there
+				{
+					function()
+						return "<leader>fk keymaps"
+					end,
+					color = "Comment",
+				},
 				{
 					function()
 						local clients = vim.lsp.get_clients({ bufnr = 0 })
