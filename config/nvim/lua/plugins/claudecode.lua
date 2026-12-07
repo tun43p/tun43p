@@ -6,6 +6,8 @@ function M.config()
 	-- Claude Code runs in a Neovim split (not a tmux pane), so the setup is the same with or without tmux.
 	require("claudecode").setup({
 		terminal = { provider = "native" },
+		-- inherited $TMUX makes Claude wrap its OSC queries in tmux passthrough, which Neovim's terminal prints as "11;?"
+		env = { TMUX = "" },
 	})
 
 	vim.api.nvim_create_autocmd("FileType", {
