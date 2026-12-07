@@ -68,7 +68,9 @@ function M.config()
 	map("n", "<leader>gs", "<cmd>Telescope git_status<cr>", { desc = "Git status" })
 	map("n", "<leader>gd", "<cmd>Telescope git_bcommits<cr>", { desc = "Git diff (buffer commits)" })
 
-	map("n", "<C-r>", function()
+	map("n", "<leader>f.", "<cmd>Telescope resume<cr>", { desc = "Resume last picker" })
+
+	map("n", "<leader>fp", function()
 		require("utils.pick_repo").pick_repo()
 	end, { desc = "Pick repo" })
 end

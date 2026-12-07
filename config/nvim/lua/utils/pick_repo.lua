@@ -1,3 +1,31 @@
+-- repos entered this session, most recent first (v:oldfiles only knows previous sessions)
+local session_recent = {}
+
+local function touch(path)
+	for i, p in ipairs(session_recent) do
+		if p == path then
+			table.remove(session_recent, i)
+			break
+		end
+	end
+	table.insert(session_recent, 1, path)
+end
+
+-- lower = more recent: this session's repos first, then repos holding recently edited files
+local function recency(path, recent, oldfiles)
+	for i, p in ipairs(recent) do
+		if p == path then
+			return i
+		end
+	end
+	for i, file in ipairs(oldfiles) do
+		if file:sub(1, #path + 1) == path .. "/" then
+			return #recent + i
+		end
+	end
+	return math.huge
+end
+
 local function pick_repo()
 	local code_dir = os.getenv("DEV")
 	if not code_dir then
@@ -18,6 +46,18 @@ local function pick_repo()
 		local display = repo_path:gsub("^" .. vim.pesc(code_dir) .. "/", "")
 		table.insert(repos, { display = display, path = repo_path })
 	end
+
+	-- most recently used first, the rest alphabetically; the current repo is not a destination, so it is not ranked
+	local cwd = vim.fn.getcwd()
+	for _, repo in ipairs(repos) do
+		repo.rank = repo.path == cwd and math.huge or recency(repo.path, session_recent, vim.v.oldfiles)
+	end
+	table.sort(repos, function(a, b)
+		if a.rank ~= b.rank then
+			return a.rank < b.rank
+		end
+		return a.display < b.display
+	end)
 
 	local pickers = require("telescope.pickers")
 	local finders = require("telescope.finders")
@@ -54,6 +94,10 @@ local function pick_repo()
 							end
 						end
 					end
+
+					-- the repo we leave ends up first in the next pick
+					touch(vim.fn.getcwd())
+					touch(path)
 
 					-- change global cwd (neo-tree follows via bind_to_cwd)
 					vim.cmd("cd " .. vim.fn.fnameescape(path))
