@@ -85,9 +85,6 @@ vim.keymap.set("n", "<leader>rc", function()
 	vim.notify("Neovim config reloaded!", vim.log.levels.INFO)
 end, { desc = "Reload config" })
 
--- message history
-vim.keymap.set("n", "<leader>nh", "<cmd>messages<cr>", { desc = "Message history" })
-
 -- undo history as a tree (built-in nvim.undotree, loaded in core/settings.lua)
 vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Undo tree" })
 

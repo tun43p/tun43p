@@ -6,6 +6,7 @@ local plugin_modules = {
 	"moonfly",
 	"_deps",
 	"which-key",
+	"noice",
 	"neo-tree",
 	"telescope",
 	"grug-far",

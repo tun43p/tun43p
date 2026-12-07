@@ -48,12 +48,6 @@ vim.opt.showmode = false
 -- hide cmdline when not in use
 vim.opt.cmdheight = 0
 
--- experimental built-in message/cmdline UI: no "Press ENTER", messages go to a corner with cmdheight=0
-local ok_ui2, ui2 = pcall(require, "vim._core.ui2")
-if ok_ui2 then
-	ui2.enable({})
-end
-
 -- open splits on the right and below
 vim.opt.splitbelow = true
 vim.opt.splitright = true
