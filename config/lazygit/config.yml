@@ -18,3 +18,11 @@ notARepository: "quit"
 
 update:
   method: "never"
+
+customCommands:
+  # Ctrl+a in the files panel: Claude drafts the message from the staged diff, the editor opens on it for review
+  - key: "<ctrl+a>"
+    context: "files"
+    description: "Commit with a message drafted by Claude"
+    command: "aicommit"
+    output: terminal

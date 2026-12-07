@@ -1,0 +1,35 @@
+#!/bin/sh
+# commit the staged changes with a message drafted by Claude Code, opened in the editor for review
+
+if git diff --cached --quiet; then
+  echo "aicommit: nothing is staged" >&2
+  exit 1
+fi
+
+prompt='Write the git commit message for the staged diff given on standard input.
+Follow the style of the recent commit subjects listed before the diff.
+- First line: Conventional Commits, "type(scope): subject", imperative mood, lower case, 72 characters at most.
+- If the change needs more than its subject: a blank line, then a short body of "- " bullets saying what changed and why.
+- English only.
+Output the commit message and nothing else: no preamble, no explanation, no code fence.'
+
+# haiku and no tools: a commit message needs neither the big model nor the agent, and it comes back in seconds
+# shortcut: the diff is cut at 200 kB to keep the request small; stage less at once if a huge change is summarised badly
+message=$({
+  echo "Recent commit subjects:"
+  git log -10 --format='- %s' 2>/dev/null
+  echo
+  echo "Staged files:"
+  git diff --cached --stat
+  echo
+  echo "Staged diff:"
+  git diff --cached | head -c 200000
+} | claude -p "$prompt" --model haiku --tools "" --no-session-persistence | sed '/^```/d')
+
+if [ -z "$message" ]; then
+  echo "aicommit: Claude returned no message" >&2
+  exit 1
+fi
+
+# -e opens the editor on the draft; empty the message there to abort the commit
+git commit -e -m "$message"
