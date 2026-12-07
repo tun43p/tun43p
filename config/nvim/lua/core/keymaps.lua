@@ -67,8 +67,8 @@ vim.cmd("vnoremap <silent> y y`]")
 vim.cmd("vnoremap <silent> p p`]")
 vim.cmd("nnoremap <silent> p p`]")
 
--- clean search highlight with space + c
-vim.keymap.set("n", "<leader>c", ":noh<cr>", { silent = true, desc = "Clean search highlight" })
+-- clean search highlight with <Esc> (<leader>c is the Claude prefix, see plugins/claudecode.lua)
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clean search highlight" })
 
 -- jump to with cursor at middle of the screen
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
@@ -90,3 +90,17 @@ vim.keymap.set("n", "<leader>nh", "<cmd>messages<cr>", { desc = "Message history
 
 -- undo history as a tree (built-in nvim.undotree, loaded in core/settings.lua)
 vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Undo tree" })
+
+-- terminals inside Neovim (trial: Neovim as the only multiplexer, see utils/terminal.lua)
+vim.keymap.set("n", "<leader>tt", function()
+	require("utils.terminal").open("belowright 15split")
+end, { desc = "Terminal below" })
+vim.keymap.set("n", "<leader>tv", function()
+	require("utils.terminal").open("vsplit")
+end, { desc = "Terminal on the right" })
+vim.keymap.set("n", "<leader>tb", function()
+	require("utils.terminal").open("tab split")
+end, { desc = "Terminal in a new tab" })
+vim.keymap.set("n", "<leader>w", function()
+	require("utils.terminal").ide()
+end, { desc = "Workspace: shell below, Claude on the right" })

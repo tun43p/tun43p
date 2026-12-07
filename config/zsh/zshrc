@@ -27,7 +27,7 @@ setopt AUTO_CD
 setopt CORRECT
 
 # Source prompt setup
-source "$DOTS/zsh/zprompt"
+source "$RIG/config/zsh/zprompt"
 
 # pyenv — Python version manager
 if [[ -o interactive ]] && command -v pyenv &>/dev/null; then

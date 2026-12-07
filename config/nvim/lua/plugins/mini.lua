@@ -7,6 +7,7 @@ M.spec = {
 	{ src = "https://github.com/echasnovski/mini.indentscope" },
 	{ src = "https://github.com/echasnovski/mini.cursorword" },
 	{ src = "https://github.com/echasnovski/mini.map" },
+	{ src = "https://github.com/echasnovski/mini.starter" },
 }
 
 function M.config()
@@ -82,6 +83,35 @@ function M.config()
 	})
 	vim.api.nvim_set_hl(0, "MiniMapNormal", { link = "Normal" })
 	vim.keymap.set("n", "<leader>mm", map.toggle, { desc = "Toggle minimap" })
+
+	-- starter: home page of a bare `nvim`, with the same project list and the same switch as <leader>fp
+	local starter = require("mini.starter")
+	-- listed once: it runs fd over $DEV, and Starter evaluates its items again on every resize
+	local projects
+	starter.setup({
+		items = {
+			function()
+				projects = projects or vim.list_slice(require("utils.pick_repo").list() or {}, 1, 8)
+				return vim.tbl_map(function(repo)
+					local parent = vim.fs.dirname(repo.display)
+					return {
+						-- repository name first: Starter filters on the start of the name
+						name = vim.fs.basename(repo.display) .. (parent ~= "." and "  " .. parent or ""),
+						action = function()
+							-- leave the Starter buffer (it wipes itself once hidden), then switch like <leader>fp
+							vim.cmd.enew()
+							require("utils.pick_repo").open(repo)
+						end,
+						section = "Projects",
+					}
+				end, projects)
+			end,
+			starter.sections.recent_files(5, false),
+			{ name = "Find file", action = "Telescope find_files", section = "Actions" },
+			{ name = "New file", action = "enew", section = "Actions" },
+			{ name = "Quit", action = "qall", section = "Actions" },
+		},
+	})
 end
 
 return M

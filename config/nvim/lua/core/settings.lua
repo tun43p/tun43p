@@ -95,6 +95,9 @@ vim.g.loaded_python3_provider = 0
 vim.cmd.packadd("nvim.undotree")
 vim.cmd.packadd("nvim.difftool")
 
+-- terminal mode is where you type, so give it the Insert-mode bar instead of the default block
+vim.opt.guicursor:append("t:ver25")
+
 -- auto enter terminal mode when switching to a terminal buffer
 vim.api.nvim_create_autocmd({ "BufEnter", "TermOpen" }, {
 	pattern = "term://*",

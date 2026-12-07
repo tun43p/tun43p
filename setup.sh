@@ -18,7 +18,6 @@ typeset -A required=(
     nvim neovim
     pinentry-touchid jorgelbg/tap/pinentry-touchid
     rg ripgrep
-    tmux tmux
     tree-sitter tree-sitter-cli
     whisper-cli whisper.cpp
     zoxide zoxide
@@ -39,7 +38,6 @@ typeset -A links=(
     "$HOME/.gitconfig" "git/gitconfig"
     "$HOME/Library/Application Support/lazygit" "lazygit"
     "$HOME/.config/nvim" "nvim"
-    "$HOME/.tmux.conf" "tmux/tmux.conf"
     "$HOME/.zshrc" "zsh/zshrc"
     "$HOME/.zshenv" "zsh/zshenv"
 )
@@ -48,8 +46,5 @@ for target src in ${(kv)links}; do
     echo "Linking $target -> $src..."
     rm -rf -- "$target" && ln -sf "$RIG/config/$src" "$target"
 done
-
-# tmux plugin manager, loaded by the last line of tmux.conf (then prefix + I installs the plugins)
-[[ -d "$HOME/.tmux/plugins/tpm" ]] || git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 
 echo "Done!"
