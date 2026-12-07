@@ -6,6 +6,7 @@ RIG="$HOME/Documents/Code/github.com/tun43p/tun43p"
 # (not checkable here: the cask font-hack-nerd-font, used by the Terminal profile)
 typeset -A required=(
     claude claude-code
+    delta git-delta
     fd fd
     ffmpeg ffmpeg
     fzf fzf

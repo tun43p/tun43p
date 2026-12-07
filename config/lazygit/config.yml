@@ -1,0 +1,20 @@
+gui:
+  nerdFontsVersion: "3"
+  showRandomTip: false
+  showCommandLog: false
+
+git:
+  overrideGpg: true
+  # syntax-highlighted diffs with word-level changes (brew install git-delta)
+  diffRenderers:
+    - command: delta --dark --paging=never --side-by-side --hunk-header-style omit
+
+os:
+  editPreset: "nvim-remote"
+
+disableStartupPopups: true
+promptToReturnFromSubprocess: false
+notARepository: "quit"
+
+update:
+  method: "never"
