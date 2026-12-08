@@ -8,7 +8,7 @@ field() { jq -r "$1 // empty" <<<"$payload" }
 asked=${TMPDIR:-/tmp}/claude-notify-$(field .session_id)
 
 case "$(field .hook_event_name):$(field .notification_type)" in
-    Stop:*)                         kind="Tâche terminée"     sound=warcraft-done message=$(field .last_assistant_message) ;;
+    Stop:*)                         kind="Tâche terminée"     sound=gta-v-notification message=$(field .last_assistant_message) ;;
     StopFailure:*)                  kind="Erreur"             sound=windows-error message="$(field .last_assistant_message) $(field .error_details)" ;;
     # AskUserQuestion / ExitPlanMode: Claude is blocked until answered
     PreToolUse:*)                   kind="Question en attente" sound=metal-gear-solid; touch $asked
