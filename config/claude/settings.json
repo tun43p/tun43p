@@ -6,7 +6,14 @@
     "sessionUrl": false
   },
   "model": "fable",
-  "hooks": {},
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
+    "StopFailure": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
+    "PreToolUse": [
+      { "matcher": "AskUserQuestion|ExitPlanMode", "hooks": [{ "type": "command", "command": "claude-notify" }] }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bun x ccusage statusline --visual-burn-rate emoji --cost-source cc --context-low-threshold 25 --context-medium-threshold 50",
@@ -35,9 +42,9 @@
   },
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
-  "preferredNotifChannel": "auto",
+  "preferredNotifChannel": "terminal_bell",
   "switchModelsOnFlag": true,
+  "teammateMode": "auto",
   "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": true,
-  "teammateMode": "auto"
+  "agentPushNotifEnabled": true
 }

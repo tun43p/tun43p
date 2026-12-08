@@ -1,0 +1,45 @@
+#!/usr/bin/env zsh
+# Claude Code notification hook: desktop notification + sound, a click jumps back to the tmux pane.
+# Wired to the Stop, StopFailure, Notification and PreToolUse (questions) hooks; reads the hook JSON on stdin.
+
+payload=$(cat)
+field() { jq -r "$1 // empty" <<<"$payload" }
+# a question also raises a permission_prompt about six seconds later: this marker lets us skip that one
+asked=${TMPDIR:-/tmp}/claude-notify-$(field .session_id)
+
+case "$(field .hook_event_name):$(field .notification_type)" in
+    Stop:*)                         kind="Tâche terminée"     sound=warcraft-done message=$(field .last_assistant_message) ;;
+    StopFailure:*)                  kind="Erreur"             sound=windows-error message="$(field .last_assistant_message) $(field .error_details)" ;;
+    # AskUserQuestion / ExitPlanMode: Claude is blocked until answered
+    PreToolUse:*)                   kind="Question en attente" sound=metal-gear-solid; touch $asked
+                                    message=$(field '.tool_input.questions[0].question // "Plan à valider"') ;;
+    Notification:permission_prompt) kind="Permission requise" sound=shocked
+                                    recent=($asked(Nms-15)); (( $#recent )) && exit 0 ;;
+    Notification:idle_prompt)       kind="En attente de toi"  sound=correct ;;
+    Notification:(elicitation_dialog|elicitation_url_dialog|agent_needs_input))
+                                    kind="Question en attente" sound=metal-gear-solid ;;
+    Notification:(elicitation_complete|elicitation_response)) exit 0 ;;
+    *)                              kind="Notification"       sound=gta-v-notification ;;
+esac
+
+
+# One line, short enough for a notification
+message=${${${message:-$(field .message)}//$'\n'/ }[1,240]}
+
+tmux=$(command -v tmux)
+click="open -a Terminal"
+if [[ -n $TMUX_PANE && -n $tmux ]]; then
+    # nothing to announce when this pane is already on screen in the frontmost app
+    visible=$($tmux display -p -t $TMUX_PANE '#{&&:#{&&:#{window_active},#{pane_active}},#{session_attached}}')
+    [[ $visible == 1 && "$(lsappinfo info -only bundleid "$(lsappinfo front)")" == *com.apple.Terminal* ]] && exit 0
+    click+="; $tmux switch-client -t '$TMUX_PANE'; $tmux select-window -t '$TMUX_PANE'; $tmux select-pane -t '$TMUX_PANE'"
+fi
+
+# macOS has no API to change a notification's own icon: the Claude icon goes in as the content image.
+# The message goes through stdin, so one starting with "-" or "[" is not parsed as an option.
+# -group: a session's newer notification replaces its previous one.
+print -r -- ${message:-$kind} | terminal-notifier -title "Claude Code · ${$(field .cwd):t}" -subtitle $kind \
+    -group "$(field .session_id)" -contentImage /Applications/Claude.app/Contents/Resources/electron.icns \
+    -execute $click >/dev/null 2>&1 &!
+
+afplay ${0:A:h:h}/assets/audio/$sound.aiff >/dev/null 2>&1 &!

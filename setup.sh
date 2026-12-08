@@ -19,6 +19,7 @@ typeset -A required=(
     nvim neovim
     pinentry-touchid jorgelbg/tap/pinentry-touchid
     rg ripgrep
+    terminal-notifier terminal-notifier
     tmux tmux
     tree-sitter tree-sitter-cli
     whisper-cli whisper.cpp
