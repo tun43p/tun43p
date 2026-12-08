@@ -47,6 +47,9 @@ function M.config()
 		},
 	})
 
+	-- sourcekit-lsp ships with Xcode; clangd keeps C/C++/Obj-C
+	vim.lsp.config("sourcekit", { filetypes = { "swift" } })
+
 	-- installed by mason-tool-installer (plugins/conform.lua): keep both lists in sync
 	vim.lsp.enable({
 		"astro",
@@ -62,6 +65,7 @@ function M.config()
 		"pyright",
 		"ruff",
 		"rust_analyzer",
+		"sourcekit",
 		"ts_ls",
 		"yamlls",
 		"zls",
