@@ -2,23 +2,43 @@ gui:
   nerdFontsVersion: "3"
   showRandomTip: false
   showCommandLog: false
-
+  theme:
+    activeBorderColor:
+      - "#aeaed1"
+      - "bold"
+    inactiveBorderColor:
+      - "#606079"
+    optionsTextColor:
+      - "#606079"
+    selectedLineBgColor:
+      - "#252530"
+    cherryPickedCommitFgColor:
+      - "#d8647e"
+    cherryPickedCommitBgColor:
+      - "bg"
+    markedBaseCommitFgColor:
+      - "#f3be7c"
+    markedBaseCommitBgColor:
+      - "bg"
+    unstagedChangesColor:
+      - "#d8647e"
+    defaultFgColor:
+      - "#cdcdcd"
+    # Vague theme (https://github.com/vague-theme/vague-lazygit)
+    authorColors:
+      "*": "#f3be7c"
 git:
   overrideGpg: true
   # syntax-highlighted diffs with word-level changes (brew install git-delta)
   diffRenderers:
     - command: delta --dark --paging=never --side-by-side --hunk-header-style omit
-
 os:
   editPreset: "nvim-remote"
-
 disableStartupPopups: true
 promptToReturnFromSubprocess: false
 notARepository: "quit"
-
 update:
   method: "never"
-
 customCommands:
   # Ctrl+a in the files panel: Claude drafts the message from the staged diff, the editor opens on it for review
   - key: "<ctrl+a>"
