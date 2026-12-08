@@ -1,3 +1,3 @@
 # TODO
 
-- [ ] Add claude to config directory
+- [x] Add claude to config directory

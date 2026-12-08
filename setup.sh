@@ -39,6 +39,8 @@ fi
 typeset -A links=(
     "$HOME/.gitconfig" "git/gitconfig"
     "$HOME/Library/Application Support/lazygit" "lazygit"
+    "$HOME/.claude/CLAUDE.md" "claude/CLAUDE.md"
+    "$HOME/.claude/settings.json" "claude/settings.json"
     "$HOME/.config/nvim" "nvim"
     "$HOME/.tmux.conf" "tmux/tmux.conf"
     "$HOME/.zshrc" "zsh/zshrc"
@@ -48,6 +50,8 @@ typeset -A links=(
 
 for target src in ${(kv)links}; do
     echo "Linking $target -> $src..."
+    # ~/.claude does not exist until Claude Code first runs
+    mkdir -p -- "${target:h}"
     rm -rf -- "$target" && ln -sf "$RIG/config/$src" "$target"
 done
 
