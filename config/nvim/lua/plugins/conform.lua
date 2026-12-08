@@ -62,6 +62,7 @@ function M.config()
 			markdown = { "prettierd" },
 			python = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
 			scss = { "prettierd" },
+			swift = { "swift" },
 			typescript = { "prettierd" },
 			typescriptreact = { "prettierd" },
 			yaml = { "prettierd" },
