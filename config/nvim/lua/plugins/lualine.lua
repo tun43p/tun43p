@@ -9,7 +9,7 @@ function M.config()
 			icons_enabled = true,
 			component_separators = { left = "", right = "" },
 			section_separators = { left = "", right = "" },
-			globalstatus = true,
+			globalstatus = vim.env.TMUX == nil,
 			disabled_filetypes = {},
 			ignore_focus = { "*" },
 		},

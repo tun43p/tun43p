@@ -3,6 +3,11 @@ local function open_lazygit()
 	local dir = (file ~= "" and vim.fn.filereadable(file) == 1) and vim.fn.fnamemodify(file, ":p:h") or vim.uv.cwd()
 	local root = vim.fs.root(dir, ".git") or dir
 
+	if vim.env.TMUX then
+		vim.fn.jobstart({ "tmux", "display-popup", "-d", root, "-w", "90%", "-h", "90%", "-E", "lazygit" }, { detach = true })
+		return
+	end
+
 	local buf = vim.api.nvim_create_buf(false, true)
 	local width = math.floor(vim.o.columns * 0.9)
 	local height = math.floor(vim.o.lines * 0.9)

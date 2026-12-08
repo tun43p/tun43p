@@ -88,7 +88,7 @@ end, { desc = "Reload config" })
 -- undo history as a tree (built-in nvim.undotree, loaded in core/settings.lua)
 vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Undo tree" })
 
--- terminals inside Neovim (trial: Neovim as the only multiplexer, see utils/terminal.lua)
+-- terminals inside Neovim (the tmux-less setup, see utils/terminal.lua)
 vim.keymap.set("n", "<leader>tt", function()
 	require("utils.terminal").open("belowright 15split")
 end, { desc = "Terminal below" })

@@ -7,6 +7,10 @@ function M.keys(buf)
 	-- <Esc> leaves terminal mode like anywhere else in Neovim; <C-q> sends the program the Escape it no longer gets
 	vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { buffer = buf, desc = "Terminal: normal mode" })
 	vim.keymap.set("t", "<C-q>", "<Esc>", { buffer = buf, desc = "Terminal: send Escape" })
+	-- same Alt keys as normal mode (plugins/nvim-tmux-navigation.lua) to leave the terminal
+	for key, dir in pairs({ h = "Left", j = "Down", k = "Up", l = "Right", Left = "Left", Down = "Down", Up = "Up", Right = "Right" }) do
+		vim.keymap.set("t", "<A-" .. key .. ">", "<cmd>TmuxNavigate" .. dir .. "<cr>", { buffer = buf })
+	end
 end
 
 -- open a shell in a new window; where = the command that creates it ("belowright 15split", "vsplit", "tab split")
