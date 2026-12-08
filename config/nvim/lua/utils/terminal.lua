@@ -11,6 +11,15 @@ end
 
 -- open a shell in a new window; where = the command that creates it ("belowright 15split", "vsplit", "tab split")
 function M.open(where)
+	-- split from the editor: splitting neo-tree (or another special window) squeezes the shell into its column
+	if vim.bo.buftype ~= "" then
+		for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+			if vim.bo[vim.api.nvim_win_get_buf(win)].buftype == "" then
+				vim.api.nvim_set_current_win(win)
+				break
+			end
+		end
+	end
 	vim.cmd(where)
 	vim.cmd.terminal()
 	M.keys(vim.api.nvim_get_current_buf())
