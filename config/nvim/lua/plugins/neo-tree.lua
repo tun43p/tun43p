@@ -36,6 +36,15 @@ function M.config()
 		nesting_rules[ext] = { pattern = "(.+%." .. ext .. ")$", files = { "%1-*" } }
 	end
 
+	-- reveal the neo-tree node under the cursor (or, elsewhere, the current file) in Finder
+	local function reveal_in_finder()
+		local path = vim.api.nvim_buf_get_name(0)
+		if vim.bo.filetype == "neo-tree" then
+			path = require("neo-tree.sources.manager").get_state_for_window().tree:get_node():get_id()
+		end
+		vim.system({ "open", "-R", path })
+	end
+
 	require("neo-tree").setup({
 		nesting_rules = nesting_rules,
 		sources = { "filesystem", "buffers", "git_status" },
@@ -56,7 +65,7 @@ function M.config()
 				hide_gitignored = false,
 			},
 		},
-		window = { position = "left", width = 35 },
+		window = { position = "left", width = 35, mappings = { ["O"] = reveal_in_finder } },
 		default_component_configs = { indent = { with_markers = true } },
 	})
 	-- files edited outside Neovim (Claude) fire no write event and the git watcher only sees .git: refresh git status like core/settings.lua runs :checktime
@@ -67,6 +76,9 @@ function M.config()
 		end,
 	})
 	vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "File explorer" })
+	-- right-click menu entry, same action as O in the tree
+	vim.keymap.set("n", "<Plug>(reveal-in-finder)", reveal_in_finder)
+	vim.cmd([[nmenu PopUp.Reveal\ in\ Finder <Plug>(reveal-in-finder)]])
 end
 
 return M
