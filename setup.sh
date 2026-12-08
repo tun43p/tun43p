@@ -59,4 +59,21 @@ done
 # tmux plugin manager, loaded by the last line of tmux.conf (then prefix + I installs the plugins)
 [[ -d "$HOME/.tmux/plugins/tpm" ]] || git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 
+# macOS takes a notification's icon from the bundle that sends it: scripts/claude-notify uses this
+# ad-hoc signed copy of terminal-notifier carrying the Claude icon (asks for its own notification permission)
+if [[ -d /Applications/Claude.app ]]; then
+    notifier="$HOME/Applications/Claude Code Notifier.app"
+    
+    rm -rf -- "$notifier" && mkdir -p -- "${notifier:h}"
+    cp -R "$(brew --prefix terminal-notifier)/terminal-notifier.app" "$notifier"
+    rm -f "$notifier/Contents/Resources/Terminal.icns"
+    cp /Applications/Claude.app/Contents/Resources/electron.icns "$notifier/Contents/Resources/icon.icns"
+    
+    for entry in "CFBundleIconFile icon" "CFBundleName 'Claude Code'" "CFBundleIdentifier fr.julienxx.oss.terminal-notifier.claude-code"; do
+        /usr/libexec/PlistBuddy -c "Set :$entry" "$notifier/Contents/Info.plist"
+    done
+
+    codesign --force --sign - "$notifier"
+fi
+
 echo "Done!"

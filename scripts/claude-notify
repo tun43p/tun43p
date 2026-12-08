@@ -35,11 +35,12 @@ if [[ -n $TMUX_PANE && -n $tmux ]]; then
     click+="; $tmux switch-client -t '$TMUX_PANE'; $tmux select-window -t '$TMUX_PANE'; $tmux select-pane -t '$TMUX_PANE'"
 fi
 
-# macOS has no API to change a notification's own icon: the Claude icon goes in as the content image.
+# The Claude icon comes from the sending bundle: a copy of terminal-notifier built by setup.sh.
+notifier="$HOME/Applications/Claude Code Notifier.app/Contents/MacOS/terminal-notifier"
+[[ -x $notifier ]] || notifier=terminal-notifier
 # The message goes through stdin, so one starting with "-" or "[" is not parsed as an option.
 # -group: a session's newer notification replaces its previous one.
-print -r -- ${message:-$kind} | terminal-notifier -title "Claude Code · ${$(field .cwd):t}" -subtitle $kind \
-    -group "$(field .session_id)" -contentImage /Applications/Claude.app/Contents/Resources/electron.icns \
-    -execute $click >/dev/null 2>&1 &!
+print -r -- ${message:-$kind} | $notifier -title "Claude Code · ${$(field .cwd):t}" -subtitle $kind \
+    -group "$(field .session_id)" -execute $click >/dev/null 2>&1 &!
 
 afplay ${0:A:h:h}/assets/audio/$sound.aiff >/dev/null 2>&1 &!
