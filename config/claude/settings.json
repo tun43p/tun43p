@@ -38,5 +38,6 @@
   "preferredNotifChannel": "auto",
   "switchModelsOnFlag": true,
   "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "teammateMode": "auto"
 }
