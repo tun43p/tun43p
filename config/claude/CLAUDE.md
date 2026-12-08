@@ -6,6 +6,11 @@
 - All code and documentation must be written in English. Never use a language other than English.
 - If a project doesn’t require a specific language or framework, always prioritise Rust. For example, if you want to build a trading bot, start with Rust; but if you want to build a personal assistant for Mac, start with Swift.
 
+## Teammates
+
+- Spawn teammates without being asked whenever work splits into independent parts (parallel research, multi-file changes, review alongside implementation). Do small or sequential tasks yourself.
+- Shut down each teammate once its result is collected and no follow-up is expected. Never leave idle teammate panes open.
+
 ## Git Conventions
 
 If you need to commit something, you must always follow these rules and never deviate from them:
