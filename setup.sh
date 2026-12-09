@@ -13,11 +13,9 @@ typeset -A required=(
     gcloud gcloud-cli
     gh gh
     git git
-    gpg gnupg
     jq jq
     lazygit lazygit
     nvim neovim
-    pinentry-touchid jorgelbg/tap/pinentry-touchid
     rg ripgrep
     terminal-notifier terminal-notifier
     tmux tmux
