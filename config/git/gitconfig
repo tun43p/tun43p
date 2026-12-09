@@ -17,6 +17,13 @@
 	process = git-lfs filter-process
 	required = true
 
+# delta colors (lazygit diffs) from the Bavella clone, see setup.sh
+[include]
+	path = "~/Documents/Code/github.com/tun43p/bavella/extras/delta/bavella.gitconfig"
+
+[delta]
+	features = bavella
+
 [includeIf "gitdir:~/Documents/Code/github.com/"]
 	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
 
