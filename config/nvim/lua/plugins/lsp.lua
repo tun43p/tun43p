@@ -71,10 +71,9 @@ function M.config()
 		"zls",
 	})
 
+	-- the rest is built in: grr references, gri implementation, grt type definition, gra code action, grn rename,
+	-- gO document symbols, K hover, <C-s> signature help (insert)
 	vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "LSP Goto Definition" })
-	vim.keymap.set("n", "<leader>lr", vim.lsp.buf.references, { desc = "LSP Goto References" })
-	vim.keymap.set("n", "<leader>li", vim.lsp.buf.implementation, { desc = "LSP Goto Implementation" })
-	vim.keymap.set("n", "<leader>lt", vim.lsp.buf.type_definition, { desc = "LSP Goto Type Definition" })
 	vim.keymap.set("n", "gl", vim.diagnostic.open_float, { desc = "Show Line Diagnostics" })
 	vim.keymap.set("n", "[d", function()
 		vim.diagnostic.jump({ count = -1, float = true })
@@ -82,10 +81,6 @@ function M.config()
 	vim.keymap.set("n", "]d", function()
 		vim.diagnostic.jump({ count = 1, float = true })
 	end, { desc = "Next Diagnostic" })
-	vim.keymap.set("n", "<leader>pa", vim.lsp.buf.code_action, { desc = "LSP Code Action" })
-	vim.keymap.set("n", "<leader>pr", vim.lsp.buf.rename, { desc = "LSP Rename" })
-	vim.keymap.set("n", "<leader>lw", vim.lsp.buf.workspace_symbol, { desc = "LSP Workspace Symbol" })
-	vim.keymap.set("n", "<leader>ld", vim.diagnostic.setloclist, { desc = "LSP Diagnostics List" })
 
 	vim.diagnostic.config({
 		virtual_text = true,
@@ -106,26 +101,6 @@ function M.config()
 	vim.api.nvim_create_autocmd("LspAttach", {
 		group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 		callback = function(ev)
-			local opts = { buffer = ev.buf, remap = false }
-
-			vim.keymap.set(
-				"n",
-				"K",
-				function()
-					vim.lsp.buf.hover({ border = "rounded" })
-				end,
-				vim.tbl_deep_extend("force", opts, { desc = "LSP Hover Documentation" })
-			)
-
-			vim.keymap.set(
-				"i",
-				"<C-k>",
-				function()
-					vim.lsp.buf.signature_help({ border = "rounded" })
-				end,
-				vim.tbl_deep_extend("force", opts, { desc = "LSP Signature Help" })
-			)
-
 			local client = vim.lsp.get_client_by_id(ev.data.client_id)
 			if client and client:supports_method("textDocument/inlayHint") then
 				vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
