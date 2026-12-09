@@ -37,9 +37,6 @@ vim.keymap.set("n", "<leader>qa", "<cmd>qa<cr>", { silent = true, desc = "Quit a
 -- quit window
 vim.keymap.set("n", "<leader>qq", "<c-w>q", { silent = true, desc = "Quit window" })
 
--- quit split
-vim.keymap.set("n", "<leader>qs", "<c-w>q", { silent = true, desc = "Quit split" })
-
 -- Note: <leader>qb and <leader>qo are defined in plugins/mini.lua (mini.bufremove)
 
 -- open split with <leader>oh or <leader>ov
