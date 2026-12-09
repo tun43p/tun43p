@@ -67,13 +67,30 @@ BAVELLA="$HOME/Documents/Code/github.com/tun43p/bavella"
 mkdir -p -- "$HOME/.claude/themes" && ln -sf "$BAVELLA/extras/claude/bavella.json" "$HOME/.claude/themes/bavella.json"
 
 # Terminal profile: font, keyboard and Option as Meta from config/terminal, colors and name from Bavella.
-# Opening it imports it (in a new window); rerun after a palette change, and delete the older "Bavella" if one stays.
+# Rerun after a palette change: the new profile replaces the old one, in the open tabs too.
 profile="${TMPDIR:-/tmp}/Bavella.terminal"
-cp "$RIG/config/terminal/profile.terminal" "$profile"
+cp -f "$RIG/config/terminal/profile.terminal" "$profile"
 /usr/libexec/PlistBuddy -c "Merge $BAVELLA/extras/terminal/Bavella.terminal" "$profile"
+# importing next to an existing "Bavella" would add a "Bavella 1": move the old one aside first
+osascript -e 'tell application "Terminal" to if exists settings set "Bavella" then set name of settings set "Bavella" to "Bavella (old)"'
+# opening the file imports it, in a new window
 open "$profile"
-defaults write com.apple.Terminal "Default Window Settings" -string Bavella
-defaults write com.apple.Terminal "Startup Window Settings" -string Bavella
+osascript <<'EOF'
+tell application "Terminal"
+	repeat until exists settings set "Bavella"
+		delay 0.2
+	end repeat
+	set bavella to settings set "Bavella"
+	set default settings to bavella
+	set startup settings to bavella
+	repeat with w in windows
+		repeat with t in tabs of w
+			if name of current settings of t is "Bavella (old)" then set current settings of t to bavella
+		end repeat
+	end repeat
+	if exists settings set "Bavella (old)" then delete settings set "Bavella (old)"
+end tell
+EOF
 
 # macOS takes a notification's icon from the bundle that sends it: scripts/claude-notify uses this
 # ad-hoc signed copy of terminal-notifier carrying the Claude icon (asks for its own notification permission)
