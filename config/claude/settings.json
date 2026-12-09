@@ -5,7 +5,7 @@
   "attribution": {
     "sessionUrl": false
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "Stop": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
     "StopFailure": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
