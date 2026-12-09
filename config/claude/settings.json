@@ -7,11 +7,46 @@
   },
   "model": "opus",
   "hooks": {
-    "Stop": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
-    "StopFailure": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
-    "Notification": [{ "hooks": [{ "type": "command", "command": "claude-notify" }] }],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude-notify"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude-notify"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude-notify"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
-      { "matcher": "AskUserQuestion|ExitPlanMode", "hooks": [{ "type": "command", "command": "claude-notify" }] }
+      {
+        "matcher": "AskUserQuestion|ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "claude-notify"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
