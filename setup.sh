@@ -63,6 +63,15 @@ done
 BAVELLA="$HOME/Documents/Code/github.com/tun43p/bavella"
 [[ -d "$BAVELLA" ]] || git clone https://github.com/tun43p/bavella "$BAVELLA"
 
+# Terminal profile: font, keyboard and Option as Meta from config/terminal, colors and name from Bavella.
+# Opening it imports it (in a new window); rerun after a palette change, and delete the older "Bavella" if one stays.
+profile="${TMPDIR:-/tmp}/Bavella.terminal"
+cp "$RIG/config/terminal/profile.terminal" "$profile"
+/usr/libexec/PlistBuddy -c "Merge $BAVELLA/extras/terminal/Bavella.terminal" "$profile"
+open "$profile"
+defaults write com.apple.Terminal "Default Window Settings" -string Bavella
+defaults write com.apple.Terminal "Startup Window Settings" -string Bavella
+
 # macOS takes a notification's icon from the bundle that sends it: scripts/claude-notify uses this
 # ad-hoc signed copy of terminal-notifier carrying the Claude icon (asks for its own notification permission)
 if [[ -d /Applications/Claude.app ]]; then
