@@ -3,7 +3,7 @@ local M = {}
 
 -- List of plugin modules to load (in order — colorscheme first, then UI, then LSP)
 local plugin_modules = {
-	"vague",
+	"bavella",
 	"_deps",
 	"which-key",
 	"noice",

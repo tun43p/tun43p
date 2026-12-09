@@ -130,10 +130,6 @@
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
     },
-    "vague.nvim": {
-      "rev": "73f8aaa866bf3d14dd0b0ab9e48c11794c1cb7ab",
-      "src": "https://github.com/vague-theme/vague.nvim"
-    },
     "vim-dim": {
       "rev": "e06f4c29f9bd3971dc27882e67d013fbbafe0596",
       "src": "https://github.com/jeffkreeftmeijer/vim-dim"
