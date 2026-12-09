@@ -2,14 +2,14 @@
   "name": "tun43p",
   "type": "module",
   "scripts": {
-    "predev": "npm run contributions",
-    "dev": "vinxi dev",
-    "prebuild": "npm run contributions",
-    "build": "vinxi build",
-    "start": "vinxi start",
-    "lint": "eslint . --ext .ts,.tsx",
-    "format": "prettier --write .",
-    "contributions": "node scripts/contributions.mjs"
+    "predev": "bun run contributions",
+    "dev": "bun --bun vinxi dev",
+    "prebuild": "bun run contributions",
+    "build": "bun --bun vinxi build",
+    "start": "bun --bun vinxi start",
+    "lint": "bun --bun eslint . --ext .ts,.tsx",
+    "format": "bun --bun prettier --write .",
+    "contributions": "bun scripts/contributions.mjs"
   },
   "dependencies": {
     "@solidjs/meta": "^0.29.4",
@@ -28,7 +28,5 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.31.1"
   },
-  "engines": {
-    "node": ">=22"
-  }
+  "packageManager": "bun@1.4.5"
 }

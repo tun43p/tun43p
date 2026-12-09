@@ -202,7 +202,7 @@ function Git(): JSX.Element {
       </span>
       <Show
         when={data}
-        fallback={<p class="text-dim">run npm run contributions</p>}
+        fallback={<p class="text-dim">run bun run contributions</p>}
       >
         {(d) => (
           <div
