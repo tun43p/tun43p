@@ -58,7 +58,7 @@ function _prompt_duration {
   (( m > 0 )) && out+="${m}m"
   out+="${s}s"
 
-  echo "%F{242}${out}%f "
+  echo "%F{8}${out}%f "
 }
 
 # --- Precmd ---
@@ -76,7 +76,7 @@ function _prompt_precmd {
     git diff --cached --quiet 2>/dev/null || _flags+=" %F{green}${_i_staged}%f"
     git diff --quiet 2>/dev/null || _flags+=" %F{yellow}${_i_unstaged}%f"
     git ls-files --others --exclude-standard | grep -q . && _flags+=" %F{red}${_i_untracked}%f"
-    _GIT_INFO=" %F{242}(${_git_icon} %f${_branch}${_flags}%F{242})%f"
+    _GIT_INFO=" %F{8}(${_git_icon} %f${_branch}${_flags}%F{8})%f"
   else
     _GIT_INFO=''
   fi
@@ -107,6 +107,7 @@ function _prompt_python {
 
 # --- Prompt ---
 
+# Colors are terminal colors (names, and 8 for bright black), which the Bavella Terminal profile sets from its palette
 # Left: dirname (bold magenta) + git branch (dim grey)
 # Line 2: python + vi mode + ❯ (cyan ok / red error)
 PROMPT='%B%F{magenta}${_PROMPT_DIR}%f%b${_GIT_INFO} $(_prompt_python)
