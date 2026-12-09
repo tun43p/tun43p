@@ -1,7 +1,3 @@
-# The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/tun43p/.docker/bin"
-# End of Docker Desktop section.
-
 #!/usr/bin/env zsh
 
 # Set default locale
@@ -32,9 +28,6 @@ export THEME="$DEVELOPER/github.com/tun43p/bavella"
 # Editors variables
 export EDITOR="nvim"
 export VISUAL="nvim"
-
-# Browser variables
-export BROWSER="/Applications/Safari.app/Contents/MacOS/Safari"
 
 # Homebrew variables
 export HOMEBREW="/opt/homebrew"
@@ -75,6 +68,7 @@ PATH="$RUSTUP_DIR/bin:$PATH"
 PATH="$CARGO_DIR/bin:$PATH"
 PATH="$GOPATH/bin:$PATH"
 PATH="$BUN_INSTALL/bin:$PATH"
+PATH="$HOME/.docker/bin:$PATH"
 
 export PATH
 
