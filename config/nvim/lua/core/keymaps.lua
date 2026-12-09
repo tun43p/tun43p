@@ -64,7 +64,6 @@ vim.keymap.set("v", "<s-tab>", "<gv", { desc = "Remove a tabulation" })
 
 -- mode to the end of yanked text after yank and paste
 vim.cmd("vnoremap <silent> y y`]")
-vim.cmd("vnoremap <silent> p p`]")
 vim.cmd("nnoremap <silent> p p`]")
 
 -- clean search highlight with <Esc> (<leader>c is the Claude prefix, see plugins/claudecode.lua)
@@ -76,8 +75,8 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 vim.keymap.set("n", "<C-f>", "<C-f>zz")
 vim.keymap.set("n", "<C-b>", "<C-b>zz")
 
--- fixes pasting after visual selection
-vim.keymap.set("v", "p", '"_dP', { desc = "Paste" })
+-- paste over a selection without yanking it: the built-in visual P does it, where "_dP lands one char off at end of line
+vim.keymap.set("v", "p", "P", { desc = "Paste without yanking the selection" })
 
 -- reload neovim config
 vim.keymap.set("n", "<leader>rc", function()
