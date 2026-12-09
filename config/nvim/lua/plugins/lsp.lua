@@ -15,13 +15,6 @@ function M.config()
 			["compose.yml"] = "yaml.docker-compose",
 			[".gitlab-ci.yml"] = "yaml.gitlab",
 		},
-		pattern = {
-			[".*/templates/.*%.ya?ml"] = "yaml.helm-values",
-			[".*/values%.ya?ml"] = "yaml.helm-values",
-		},
-		extension = {
-			mdx = "markdown.mdx",
-		},
 	})
 
 	require("mason").setup({})
@@ -29,7 +22,7 @@ function M.config()
 	vim.lsp.config("lua_ls", {
 		settings = {
 			Lua = {
-				diagnostics = { globals = { "hs", "vim" } },
+				diagnostics = { globals = { "vim" } },
 			},
 		},
 	})
@@ -47,18 +40,17 @@ function M.config()
 		},
 	})
 
-	-- sourcekit-lsp ships with Xcode; clangd keeps C/C++/Obj-C
+	-- sourcekit-lsp ships with the Command Line Tools; Swift only, no C/C++/Obj-C here
 	vim.lsp.config("sourcekit", { filetypes = { "swift" } })
 
 	-- installed by mason-tool-installer (plugins/conform.lua): keep both lists in sync
 	vim.lsp.enable({
-		"astro",
 		"bashls",
-		"clangd",
-		"cmake",
+		"cssls",
 		"dockerls",
 		"docker_compose_language_service",
 		"gopls",
+		"html",
 		"jsonls",
 		"lua_ls",
 		"marksman",
@@ -66,6 +58,7 @@ function M.config()
 		"ruff",
 		"rust_analyzer",
 		"sourcekit",
+		"taplo",
 		"ts_ls",
 		"yamlls",
 		"zls",

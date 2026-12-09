@@ -6,21 +6,13 @@ function M.config()
 	local lint = require("lint")
 
 	lint.linters_by_ft = {
-		astro = { "eslint_d" },
-		c = { "cpplint" },
-		cmake = { "cmakelint" },
-		cpp = { "cpplint" },
-		css = { "eslint_d" },
 		go = { "golangcilint" },
-		html = { "htmlhint" },
 		-- json linting handled by jsonls LSP
 		javascript = { "eslint_d" },
 		javascriptreact = { "eslint_d" },
-		kotlin = { "ktlint" },
 		-- lua = { "luacheck" },
 		markdown = { "markdownlint" },
 		-- python linting handled by ruff LSP
-		scss = { "eslint_d" },
 		typescript = { "eslint_d" },
 		typescriptreact = { "eslint_d" },
 		-- yaml linting handled by yamlls LSP

@@ -1,6 +1,5 @@
 [core]
 	editor = nvim 
-  hooksPath = "~/Documents/Code/github.com/tun43p/tun43p/config/git/hooks"
 
 [init]
 	defaultBranch = main
@@ -9,7 +8,16 @@
 	autoSetupRemote = true
 
 [pull]
-  rebase = false
+  	rebase = false
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgsign = true
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f
@@ -17,16 +25,15 @@
 	process = git-lfs filter-process
 	required = true
 
-# delta colors (lazygit diffs) from the Bavella clone, see setup.sh
 [include]
-	path = "~/Documents/Code/github.com/tun43p/bavella/extras/delta/bavella.gitconfig"
+	path = "~/Developer/github.com/tun43p/bavella/extras/delta/bavella.gitconfig"
 
 [delta]
 	features = bavella
 
-[includeIf "gitdir:~/Documents/Code/github.com/"]
-	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/default"
+[includeIf "gitdir:~/Developer/github.com/"]
+	path = "~/Developer/github.com/tun43p/tun43p/config/git/conf.d/github"
 
-[includeIf "gitdir:~/Documents/Code/gitlab.innolab.fr/"]
-	path = "~/Documents/Code/github.com/tun43p/tun43p/config/git/conf.d/bouyguestelecom"
+[includeIf "gitdir:~/Developer/gitlab.innolab.fr/"]
+	path = "~/Developer/github.com/tun43p/tun43p/config/git/conf.d/innolab"
 

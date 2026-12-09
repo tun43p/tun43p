@@ -46,6 +46,9 @@ function M.config()
 	end
 
 	require("neo-tree").setup({
+		-- the default "NC" style draws prompt titles in a NeoTreeTitleBar computed from Normal's background,
+		-- which a transparent theme leaves unset: rounded borders like the other floats instead
+		popup_border_style = "rounded",
 		nesting_rules = nesting_rules,
 		sources = { "filesystem", "buffers", "git_status" },
 		source_selector = {

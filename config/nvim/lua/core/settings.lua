@@ -121,7 +121,7 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeav
 	end,
 })
 
--- change cwd to the argument passed to nvim (e.g. `nvim $RIG`)
+-- change cwd to the argument passed to nvim (e.g. `nvim $STACK`)
 vim.api.nvim_create_autocmd("VimEnter", {
 	callback = function()
 		local arg = vim.fn.argv(0)

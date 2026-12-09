@@ -26,11 +26,11 @@ local function recency(path, recent, oldfiles)
 	return math.huge
 end
 
--- every git repository under $DEV, most recently used first; nil when it cannot be listed
+-- every git repository under $DEVELOPER, most recently used first; nil when it cannot be listed
 local function list()
-	local code_dir = os.getenv("DEV")
+	local code_dir = os.getenv("DEVELOPER")
 	if not code_dir then
-		vim.notify("$DEV is not set", vim.log.levels.ERROR)
+		vim.notify("$DEVELOPER is not set", vim.log.levels.ERROR)
 		return
 	end
 

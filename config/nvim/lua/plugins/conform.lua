@@ -11,33 +11,29 @@ function M.config()
 			-- Formatters
 			"prettierd",
 			"stylua",
-			"clang-format",
-			"cmakelang",
 			"gofumpt",
-			"ktlint",
 			"ruff",
+			"shfmt",
 
 			-- Linters
 			"eslint_d",
-			"cpplint",
-			"cmakelint",
+			"shellcheck", -- read by bash-language-server
 			"golangci-lint",
-			"htmlhint",
 			"markdownlint",
 
 			-- Language servers (enabled in plugins/lsp.lua; ruff is listed above)
-			"astro-language-server",
 			"bash-language-server",
-			"clangd",
-			"cmake-language-server",
+			"css-lsp",
 			"docker-compose-language-service",
 			"dockerfile-language-server",
 			"gopls",
+			"html-lsp",
 			"json-lsp",
 			"lua-language-server",
 			"marksman",
 			"pyright",
 			"rust-analyzer",
+			"taplo",
 			"typescript-language-server",
 			"yaml-language-server",
 			"zls",
@@ -48,25 +44,23 @@ function M.config()
 
 	require("conform").setup({
 		formatters_by_ft = {
-			astro = { "prettierd" },
-			c = { "clang-format" },
-			cpp = { "clang-format" },
+			bash = { "shfmt" },
 			css = { "prettierd" },
 			go = { "gofumpt" },
 			html = { "prettierd" },
 			json = { "prettierd" },
 			javascript = { "prettierd" },
 			javascriptreact = { "prettierd" },
-			kotlin = { "ktlint" },
 			lua = { "stylua" },
 			markdown = { "prettierd" },
 			python = { "ruff_fix", "ruff_format", "ruff_organize_imports" },
-			scss = { "prettierd" },
+			sh = { "shfmt" },
 			swift = { "swift" },
 			typescript = { "prettierd" },
 			typescriptreact = { "prettierd" },
 			yaml = { "prettierd" },
 		},
+		-- not listed above, formatted by their LSP: rust (rustfmt), zig (zig fmt), toml (taplo), dockerfile
 		format_on_save = {
 			timeout_ms = 500,
 			lsp_format = "fallback",

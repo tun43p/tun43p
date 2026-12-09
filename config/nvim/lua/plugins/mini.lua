@@ -86,7 +86,7 @@ function M.config()
 
 	-- starter: home page of a bare `nvim`, with the same project list and the same switch as <leader>fp
 	local starter = require("mini.starter")
-	-- listed once: it runs fd over $DEV, and Starter evaluates its items again on every resize
+	-- listed once: it runs fd over $DEVELOPER, and Starter evaluates its items again on every resize
 	local projects
 	starter.setup({
 		items = {
