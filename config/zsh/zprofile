@@ -85,6 +85,9 @@ export PKG_CONFIG_PATH="$HOMEBREW/opt/zlib/lib/pkgconfig:$HOMEBREW/opt/openssl/l
 export CLAUDE_CODE_USE_VERTEX=0
 export CLOUD_ML_REGION="global"
 
+# lazygit: its own config, then Bavella's colors on top
+export LG_CONFIG_FILE="$HOME/Library/Application Support/lazygit/config.yml,$BAVELLA/extras/lazygit/bavella.yml"
+
 # Disable nvim logs
 export NVIM_LOG_FILE="/dev/null"
 
