@@ -27,16 +27,16 @@ function M.config()
 		},
 	})
 
-	-- surround
+	-- surround: under gs, since flash owns s (plugins/flash.lua) and "sa" would hijack a flash search starting with "a"
 	require("mini.surround").setup({
 		mappings = {
-			add = "sa",
-			delete = "sd",
-			replace = "sr",
-			find = "sf",
-			find_left = "sF",
-			highlight = "sh",
-			update_n_lines = "sn",
+			add = "gsa",
+			delete = "gsd",
+			replace = "gsr",
+			find = "gsf",
+			find_left = "gsF",
+			highlight = "gsh",
+			update_n_lines = "gsn",
 		},
 	})
 
