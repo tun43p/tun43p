@@ -24,7 +24,6 @@ function M.config()
 				{ "<leader>o", group = "Open split" },
 				{ "<leader>p", group = "LSP: actions" },
 				{ "<leader>q", group = "Quit / close" },
-				{ "<leader>r", group = "Reload" },
 				{ "<leader>t", group = "Terminal" },
 			},
 		},

@@ -79,12 +79,6 @@ vim.keymap.set("n", "<C-b>", "<C-b>zz")
 -- paste over a selection without yanking it: the built-in visual P does it, where "_dP lands one char off at end of line
 vim.keymap.set("x", "p", "P", { desc = "Paste without yanking the selection" })
 
--- reload neovim config
-vim.keymap.set("n", "<leader>rc", function()
-	vim.cmd("source " .. vim.fn.stdpath("config") .. "/init.lua")
-	vim.notify("Neovim config reloaded!", vim.log.levels.INFO)
-end, { desc = "Reload config" })
-
 -- undo history as a tree (built-in nvim.undotree, loaded in core/settings.lua)
 vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Undo tree" })
 
