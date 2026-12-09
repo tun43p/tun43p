@@ -21,7 +21,7 @@ function M.config()
 	vim.keymap.set("n", "<leader>cf", "<cmd>ClaudeCodeFocus<cr>", { desc = "Claude: focus" })
 	vim.keymap.set("n", "<leader>cr", "<cmd>ClaudeCode --resume<cr>", { desc = "Claude: resume a session" })
 	vim.keymap.set("n", "<leader>cb", "<cmd>ClaudeCodeAdd %<cr>", { desc = "Claude: add current file" })
-	vim.keymap.set("v", "<leader>cs", "<cmd>ClaudeCodeSend<cr>", { desc = "Claude: send selection" })
+	vim.keymap.set("x", "<leader>cs", "<cmd>ClaudeCodeSend<cr>", { desc = "Claude: send selection" })
 	vim.keymap.set("n", "<leader>ca", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Claude: accept diff" })
 	vim.keymap.set("n", "<leader>cd", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Claude: deny diff" })
 end

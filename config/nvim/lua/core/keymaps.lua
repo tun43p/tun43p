@@ -59,11 +59,12 @@ vim.keymap.set("n", "<C-n>", "<cmd>BufferLineCycleNext<cr>", { silent = true, de
 vim.keymap.set("n", "<C-p>", "<cmd>BufferLineCyclePrev<cr>", { silent = true, desc = "Navigate to previous buffer" })
 
 -- indenting in visual mode with tab or shift + tab
-vim.keymap.set("v", "<tab>", ">gv", { desc = "Add a tabulation" })
-vim.keymap.set("v", "<s-tab>", "<gv", { desc = "Remove a tabulation" })
+-- visual maps use "x", not "v": "v" also covers select mode, where snippet placeholders must take typed text
+vim.keymap.set("x", "<tab>", ">gv", { desc = "Add a tabulation" })
+vim.keymap.set("x", "<s-tab>", "<gv", { desc = "Remove a tabulation" })
 
 -- mode to the end of yanked text after yank and paste
-vim.cmd("vnoremap <silent> y y`]")
+vim.cmd("xnoremap <silent> y y`]")
 vim.cmd("nnoremap <silent> p p`]")
 
 -- clean search highlight with <Esc> (<leader>c is the Claude prefix, see plugins/claudecode.lua)
@@ -76,7 +77,7 @@ vim.keymap.set("n", "<C-f>", "<C-f>zz")
 vim.keymap.set("n", "<C-b>", "<C-b>zz")
 
 -- paste over a selection without yanking it: the built-in visual P does it, where "_dP lands one char off at end of line
-vim.keymap.set("v", "p", "P", { desc = "Paste without yanking the selection" })
+vim.keymap.set("x", "p", "P", { desc = "Paste without yanking the selection" })
 
 -- reload neovim config
 vim.keymap.set("n", "<leader>rc", function()
