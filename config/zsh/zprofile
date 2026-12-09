@@ -23,6 +23,8 @@ export CLOUD="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
 # Custom directories variables
 export DEV="$HOME/Documents/Code"
 export RIG="$HOME/Documents/Code/github.com/tun43p/tun43p"
+# the theme every tool here reads its colors from (cloned by setup.sh)
+export BAVELLA="$HOME/Documents/Code/github.com/tun43p/bavella"
 
 # Editors variables
 export EDITOR="nvim"

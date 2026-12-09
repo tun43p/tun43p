@@ -59,6 +59,10 @@ done
 # tmux plugin manager, loaded by the last line of tmux.conf (then prefix + I installs the plugins)
 [[ -d "$HOME/.tmux/plugins/tpm" ]] || git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 
+# Bavella, the theme the configs read their colors from: a clone, so palette edits show without a release
+BAVELLA="$HOME/Documents/Code/github.com/tun43p/bavella"
+[[ -d "$BAVELLA" ]] || git clone https://github.com/tun43p/bavella "$BAVELLA"
+
 # macOS takes a notification's icon from the bundle that sends it: scripts/claude-notify uses this
 # ad-hoc signed copy of terminal-notifier carrying the Claude icon (asks for its own notification permission)
 if [[ -d /Applications/Claude.app ]]; then
