@@ -72,6 +72,11 @@ function M.config()
 			lsp_format = "fallback",
 		},
 	})
+
+	-- same formatters as on save
+	vim.keymap.set("n", "<leader>pf", function()
+		require("conform").format({ async = true, lsp_format = "fallback" })
+	end, { desc = "Format" })
 end
 
 return M
