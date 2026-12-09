@@ -2,7 +2,7 @@ local M = {}
 
 -- keys shared by every terminal we open: shells and the Claude panel (plugins/claudecode.lua)
 function M.keys(buf)
-	-- keep terminals out of bufferline and <tab> buffer cycling
+	-- keep terminals out of bufferline and <C-n>/<C-p> buffer cycling
 	vim.bo[buf].buflisted = false
 	-- <Esc> leaves terminal mode like anywhere else in Neovim; <C-q> sends the program the Escape it no longer gets
 	vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { buffer = buf, desc = "Terminal: normal mode" })

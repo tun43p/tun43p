@@ -52,9 +52,7 @@ vim.keymap.set("n", "<leader><Down>", "<c-w>j", { desc = "Jump to bottom split" 
 vim.keymap.set("n", "<leader><Up>", "<c-w>k", { desc = "Jump to upper split" })
 vim.keymap.set("n", "<leader><Right>", "<c-w>l", { desc = "Jump to right split" })
 
--- navigate between buffers
-vim.keymap.set("n", "<tab>", "<cmd>BufferLineCycleNext<cr>", { silent = true, desc = "Navigate to next buffer" })
-vim.keymap.set("n", "<s-tab>", "<cmd>BufferLineCyclePrev<cr>", { silent = true, desc = "Navigate to previous buffer" })
+-- navigate between buffers (not <Tab>: the terminal sends it as <C-i>, the jumplist's forward jump)
 vim.keymap.set("n", "<C-n>", "<cmd>BufferLineCycleNext<cr>", { silent = true, desc = "Navigate to next buffer" })
 vim.keymap.set("n", "<C-p>", "<cmd>BufferLineCyclePrev<cr>", { silent = true, desc = "Navigate to previous buffer" })
 
