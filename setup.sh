@@ -63,6 +63,9 @@ done
 BAVELLA="$HOME/Documents/Code/github.com/tun43p/bavella"
 [[ -d "$BAVELLA" ]] || git clone https://github.com/tun43p/bavella "$BAVELLA"
 
+# Claude Code theme, picked by "theme": "custom:bavella" in claude/settings.json
+mkdir -p -- "$HOME/.claude/themes" && ln -sf "$BAVELLA/extras/claude/bavella.json" "$HOME/.claude/themes/bavella.json"
+
 # Terminal profile: font, keyboard and Option as Meta from config/terminal, colors and name from Bavella.
 # Opening it imports it (in a new window); rerun after a palette change, and delete the older "Bavella" if one stays.
 profile="${TMPDIR:-/tmp}/Bavella.terminal"

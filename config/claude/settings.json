@@ -41,7 +41,7 @@
     }
   },
   "skipWorkflowUsageWarning": true,
-  "theme": "auto",
+  "theme": "custom:bavella",
   "preferredNotifChannel": "terminal_bell",
   "switchModelsOnFlag": true,
   "teammateMode": "auto",
