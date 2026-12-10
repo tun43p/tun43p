@@ -23,6 +23,7 @@ function M.config()
 
 			-- Language servers (enabled in plugins/lsp.lua; ruff is listed above)
 			"bash-language-server",
+			"clangd",
 			"css-lsp",
 			"docker-compose-language-service",
 			"dockerfile-language-server",
@@ -60,7 +61,7 @@ function M.config()
 			typescriptreact = { "prettierd" },
 			yaml = { "prettierd" },
 		},
-		-- not listed above, formatted by their LSP: rust (rustfmt), zig (zig fmt), toml (taplo), dockerfile
+		-- not listed above, formatted by their LSP: c (clangd, reads .clang-format), rust (rustfmt), zig (zig fmt), toml (taplo), dockerfile
 		format_on_save = {
 			timeout_ms = 500,
 			lsp_format = "fallback",

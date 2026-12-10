@@ -8,6 +8,8 @@ M.spec = {
 function M.config()
 	-- Custom filetypes for LSP servers (silences "Unknown filetype" warnings)
 	vim.filetype.add({
+		-- Neovim treats .h as C++ by default; C only here
+		extension = { h = "c" },
 		filename = {
 			["docker-compose.yaml"] = "yaml.docker-compose",
 			["docker-compose.yml"] = "yaml.docker-compose",
@@ -43,9 +45,13 @@ function M.config()
 	-- sourcekit-lsp ships with the Command Line Tools; Swift only, no C/C++/Obj-C here
 	vim.lsp.config("sourcekit", { filetypes = { "swift" } })
 
+	-- C only; the compiler stays the Command Line Tools clang, flags come from compile_flags.txt in each project
+	vim.lsp.config("clangd", { filetypes = { "c" } })
+
 	-- installed by mason-tool-installer (plugins/conform.lua): keep both lists in sync
 	vim.lsp.enable({
 		"bashls",
+		"clangd",
 		"cssls",
 		"dockerls",
 		"docker_compose_language_service",

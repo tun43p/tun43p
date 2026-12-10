@@ -5,6 +5,7 @@ M.spec = { src = "https://github.com/nvim-treesitter/nvim-treesitter" }
 function M.config()
 	local parsers = {
 		"bash",
+		"c",
 		"css",
 		"dockerfile",
 		"go",
