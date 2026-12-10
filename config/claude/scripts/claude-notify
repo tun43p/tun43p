@@ -43,4 +43,4 @@ notifier="$HOME/Applications/Claude Code Notifier.app/Contents/MacOS/terminal-no
 print -r -- ${message:-$kind} | $notifier -title "Claude Code · ${$(field .cwd):t}" -subtitle $kind \
     -group "$(field .session_id)" -execute $click >/dev/null 2>&1 &!
 
-afplay ${0:A:h:h}/assets/audio/$sound.aiff >/dev/null 2>&1 &!
+afplay ${0:A:h:h:h:h}/assets/audio/$sound.aiff >/dev/null 2>&1 &!

@@ -14,6 +14,7 @@ typeset -A links=(
     "$HOME/Library/Application Support/lazygit" "lazygit"
     "$HOME/.claude/CLAUDE.md" "claude/CLAUDE.md"
     "$HOME/.claude/settings.json" "claude/settings.json"
+    "$HOME/.claude/scripts" "claude/scripts"
     "$HOME/.config/nvim" "nvim"
     "$HOME/.tmux.conf" "tmux/tmux.conf"
     "$HOME/.zshrc" "zsh/zshrc"
@@ -65,7 +66,7 @@ tell application "Terminal"
 end tell
 EOF
 
-# macOS takes a notification's icon from the bundle that sends it: scripts/claude-notify uses this
+# macOS takes a notification's icon from the bundle that sends it: claude/scripts/claude-notify uses this
 # ad-hoc signed copy of terminal-notifier carrying the Claude icon (asks for its own notification permission)
 # disabled: claude-notify falls back to the plain terminal-notifier (Terminal icon); uncomment for the Claude icon
 # if [[ -d /Applications/Claude.app ]]; then

@@ -12,7 +12,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "claude-notify"
+            "command": "~/.claude/scripts/claude-notify"
           }
         ]
       }
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "claude-notify"
+            "command": "~/.claude/scripts/claude-notify"
           }
         ]
       }
@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "claude-notify"
+            "command": "~/.claude/scripts/claude-notify"
           }
         ]
       }
@@ -43,7 +43,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "claude-notify"
+            "command": "~/.claude/scripts/claude-notify"
           }
         ]
       }
