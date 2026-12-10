@@ -35,6 +35,8 @@
   and ruff run by their LSPs) and fix what they report. Mason installs them in
   `~/.local/share/nvim/mason/bin`, on PATH. A project's own formatter config or
   scripts take precedence.
+- Shell: conform passes Neovim's indent, so run `shfmt -i 2` (not its default
+  tabs) unless an `.editorconfig` exists. zsh files are not formatted.
 - Filetypes formatted by their LSP: `cargo fmt`, `zig fmt`, `taplo fmt`; for C,
   follow the project's `.clang-format` (no CLI installed).
 - When connected to Neovim (`/ide`, or Claude opened from it), also check
