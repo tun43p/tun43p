@@ -1,7 +1,10 @@
 local M = {}
 
 M.spec = {
-	src = "https://github.com/vimpostor/vim-tpipeline",
+	-- shortcut: fork branch fixes the nvim 0.13 fillchar crash (vimpostor/vim-tpipeline#81),
+	-- switch back to vimpostor/vim-tpipeline without version once merged, then :packupdate vim-tpipeline
+	src = "https://github.com/tun43p/vim-tpipeline",
+	version = "fix-nvim-0.13-fillchar",
 }
 
 function M.config()
