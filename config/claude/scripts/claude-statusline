@@ -1,13 +1,22 @@
 #!/bin/sh
 # Claude Code status line, segments shown only when they carry information:
 # name · model (effort) · dir (branch*, worktree, MR/PR) · +added −removed · duration · ctx % · 5h % (reset) · 7d %
+# Plain ANSI colors, so they follow the terminal palette (Bavella).
 
 input=$(cat)
 get() { printf '%s' "$input" | jq -r "$1"; }
 
+esc=$(printf '\033')
+off="$esc[0m" bold="$esc[1m" dim="$esc[2m"
+red="$esc[31m" green="$esc[32m" yellow="$esc[33m" blue="$esc[34m" magenta="$esc[35m" cyan="$esc[36m"
+sep=" ${dim}·$off "
+# green under $2, yellow under $3, red from $3
+level() { if [ "$1" -ge "$3" ]; then printf %s "$red"; elif [ "$1" -ge "$2" ]; then printf %s "$yellow"; else printf %s "$green"; fi; }
+
 dir=$(get '.workspace.current_dir')
 branch=$(git -C "$dir" branch --show-current 2>/dev/null)
-[ -n "$(git -C "$dir" status --porcelain 2>/dev/null | head -1)" ] && branch="$branch*"
+branch_color=$green
+[ -n "$(git -C "$dir" status --porcelain 2>/dev/null | head -1)" ] && branch="$branch*" branch_color=$yellow
 
 name=$(get '.session_name // empty')
 effort=$(get '.effort.level // empty')
@@ -22,13 +31,14 @@ five=$(get '.rate_limits.five_hour.used_percentage // empty | floor')
 reset=$(get '.rate_limits.five_hour.resets_at // empty | strflocaltime("%H:%M")')
 seven=$(get '.rate_limits.seven_day.used_percentage // empty | floor')
 
-line="${name:+$name · }$(get '.model.display_name')${effort:+ ($effort)} · ${dir##*/}${branch:+ ($branch)}"
-[ -n "$worktree" ] && line="$line [$worktree]"
-[ -n "$pr" ] && line="$line $pr"
-[ "$added$removed" != "00" ] && line="$line · +$added −$removed"
-[ -n "$duration" ] && line="$line · $duration"
-line="$line · ctx ${context}%"
-[ -n "$five" ] && line="$line · 5h ${five}%${reset:+ ↻$reset}"
+line="${name:+$bold$name$off$sep}$cyan$(get '.model.display_name')$off${effort:+ $dim($effort)$off}"
+line="$line$sep$blue${dir##*/}$off${branch:+ $branch_color($branch)$off}"
+[ -n "$worktree" ] && line="$line $magenta[$worktree]$off"
+[ -n "$pr" ] && line="$line $magenta$pr$off"
+[ "$added$removed" != "00" ] && line="$line$sep$green+$added$off ${red}−$removed$off"
+[ -n "$duration" ] && line="$line$sep$dim$duration$off"
+line="$line$sep$(level "$context" 25 50)ctx ${context}%$off"
+[ -n "$five" ] && line="$line$sep$(level "$five" 50 80)5h ${five}%$off${reset:+ $dim$reset$off}"
 # shortcut: the weekly limit only matters once it is half used
-[ -n "$seven" ] && [ "$seven" -ge 50 ] && line="$line · 7d ${seven}%"
+[ -n "$seven" ] && [ "$seven" -ge 50 ] && line="$line$sep$(level "$seven" 50 80)7d ${seven}%$off"
 printf '%s\n' "$line"
