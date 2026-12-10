@@ -57,6 +57,8 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # Terraform
 brew "hashicorp/tap/terraform", trusted: true
+# Sound and music editor
+cask "ableton-live-suite"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
@@ -69,3 +71,7 @@ cask "discord"
 cask "docker-desktop"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Wallet desktop application to maintain multiple cryptocurrencies
+cask "ledger-wallet"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
