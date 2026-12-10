@@ -1,0 +1,125 @@
+#!/bin/sh
+# Claude Code sessions and temporary files
+
+sessions_dir=$HOME/.claude/sessions
+tmp_dir=/private/tmp/claude-$(id -u)
+tab=$(printf '\t')
+
+if [ -t 1 ]; then
+  esc=$(printf '\033')
+  off="${esc}[0m" bold="${esc}[1m" dim="${esc}[2m"
+  red="${esc}[31m" green="${esc}[32m" yellow="${esc}[33m"
+fi
+
+help() {
+  if [ -n "$1" ]; then
+    echo "Error: $1"
+    echo ""
+  fi
+
+  echo "Claude Code Utils"
+  echo ""
+  echo "Usage: ccs <help | list | dirs | tmp | clean>"
+  echo ""
+  echo "Commands:"
+  echo "  help, h             Show this help"
+  echo "  list, ls            List the sessions of ~/.claude/sessions (default)"
+  echo "  dirs, d             Show the folders of each session"
+  echo "  tmp, t              Show $tmp_dir with sizes"
+  echo "  clean, c            Delete what no running session uses in $tmp_dir"
+}
+
+# one "status, name, pid, started, version, id, cwd" line per session, oldest first;
+# "dead" when its claude process is gone
+sessions() {
+  set -- "$sessions_dir"/*.json
+  [ -e "$1" ] || return 0
+  alive=$(ps -Ao pid=,comm= | awk '$2 == "claude" { printf "%s%s", sep, $1; sep = "," }')
+  jq -rs --argjson alive "[$alive]" '
+    sort_by(.startedAt)[]
+    | [ (if .pid | IN($alive[]) then .status // "?" else "dead" end), .name // "-", .pid,
+        (.startedAt / 1000 | floor | strflocaltime("%d %b %H:%M")), .version, .sessionId, .cwd ]
+    | @tsv' "$@"
+}
+
+list() {
+  { printf 'STATUS\tNAME\tPID\tSTARTED\tVERSION\tSESSION\tDIR\n'; sessions; } |
+    sed "s|$HOME/|~/|" | column -t -s "$tab" |
+    sed "1s/.*/$bold&$off/; s/^busy/${yellow}busy$off/; s/^idle/${green}idle$off/; s/^dead/${red}dead$off/"
+}
+
+folders() {
+  sessions | while IFS="$tab" read -r status name pid _ _ id cwd; do
+    short=${id%%-*}
+    printf '%s%s%s %s%s · %s · %s%s\n' "$bold" "$name" "$off" "$dim" "$status" "$pid" "$id" "$off"
+    printf '  %6s  %s\n' cwd "$cwd"
+    for path in "$HOME"/.claude/projects/*/"$id".jsonl "$HOME"/.claude/projects/*/"$id" \
+      "$HOME/.claude/file-history/$id" "$HOME/.claude/session-env/$id" \
+      "$HOME/.claude/tasks/session-$short" "$HOME/.claude/teams/session-$short" "$tmp_dir"/*/"$id"; do
+      [ -e "$path" ] && printf '  %6s  %s\n' "$(du -sh -- "$path" | cut -f1)" "$path"
+    done
+  done | sed "s|$HOME/|~/|"
+}
+
+tmp() {
+  [ -d "$tmp_dir" ] || { echo "$tmp_dir does not exist"; return 0; }
+  names=$(sessions | awk -F "$tab" '{ print $6 "\t" $2 " (" $1 ")" }')
+  du -h -d 2 -- "$tmp_dir" | LC_ALL=C sort -t "$tab" -k2 | while IFS="$tab" read -r size path; do
+    rel=${path#"$tmp_dir"}
+    case $rel in
+      "") label=$path ;;
+      /*/*) label="    ${rel##*/}" ;;
+      *) label="  ${rel#/}" ;;
+    esac
+    note=$(printf '%s\n' "$names" | awk -F "$tab" -v id="${path##*/}" '$1 == id { print $2 }')
+    printf '%6s  %s%s\n' "$size" "$label" "${note:+  $dim$note$off}"
+  done
+}
+
+clean() {
+  [ -d "$tmp_dir" ] || { echo "Nothing to clean"; return 0; }
+  # ids and versions of the running sessions
+  live=$(sessions | awk -F "$tab" '$1 != "dead" { print $6; print $5 }')
+
+  if [ -z "$live" ]; then
+    set -- "$tmp_dir"/*
+  else
+    set --
+    # <project>/<session id> and bundled-skills/<version>; the rest (bash-edit-diff) may belong to a running session
+    for path in "$tmp_dir"/-*/* "$tmp_dir"/bundled-skills/*; do
+      [ -e "$path" ] || continue
+      printf '%s\n' "$live" | grep -qxF -- "${path##*/}" || set -- "$@" "$path"
+    done
+  fi
+
+  [ -e "$1" ] || { echo "Nothing to clean"; return 0; }
+  du -sh -- "$@" | sed "s|$tmp_dir/||"
+  printf 'Delete? [y/N] '
+  read -r answer
+  [ "$answer" = y ] || return 0
+  rm -rf -- "$@"
+  # project folders left empty
+  find "$tmp_dir" -mindepth 1 -maxdepth 1 -type d -empty -delete
+}
+
+case "$1" in
+help | h)
+  help
+  ;;
+list | ls | "")
+  list
+  ;;
+dirs | d)
+  folders
+  ;;
+tmp | t)
+  tmp
+  ;;
+clean | c)
+  clean
+  ;;
+*)
+  help "Unknown command"
+  exit 1
+  ;;
+esac
