@@ -13,6 +13,18 @@
 - For containers, always use Podman (`podman`, `podman compose`,
   `podman kube play`). Never use Docker or docker-compose. Start the VM with
   `podman machine start` if a command can't reach it.
+- For any Python project, always use uv (`uv init`, `uv add`, `uv run`,
+  `.python-version`, `uv.lock`). Never use pip, pipx, pyenv, poetry or
+  the global python.
+- Never install anything system-wide (brew, global bun/cargo/go/uv tools)
+  without asking first; prefer project-local dependencies. If a new tool must
+  be installed, add it to `$STACK/Brewfile` too.
+- On macOS, prefer built-in tools and frameworks over third-party ones (e.g.
+  launchd over a process manager, Keychain over a secrets file).
+- Make the smallest change that fully solves the task: no abstractions, options,
+  wrappers or "for later" code nobody asked for. Deleting beats adding.
+- Reuse what the codebase, the standard library or an installed dependency
+  already provides before writing new code; never add a dependency for a few lines.
 
 ## Teammates
 
@@ -36,3 +48,6 @@ deviate from them:
 - NEVER add `Co-authored-by: Claude <claude@anthropic.com>` to any commit or
   Pull Request or any other form of authorship.
 - - Example: `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>` is prohibited.
+- Clone repositories into `~/Developer/<host>/<owner>/<repo>`.
+- Never change the git identity or signing config: it is set per host by `includeIf`
+  in `$STACK/config/git`.
