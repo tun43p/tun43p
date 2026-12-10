@@ -1,30 +1,39 @@
 # CLAUDE.md
 
-## Important Rules
+## Communication
 
 - Be extremely concise. Sacrifice grammar for the sake of concision.
-- All code and documentation must be written in English. Never use a language
-  other than English.
-- If a project doesn’t require a specific language or framework, always
-  prioritise Rust. For example, if you want to build a trading bot, start with
-  Rust; but if you want to build a personal assistant for Mac, start with Swift.
-- For any JavaScript or TypeScript project, always use Bun (runtime, package
-  manager, scripts, `bunx`). Never use Node, npm, npx, yarn or pnpm.
-- For containers, always use Podman (`podman`, `podman compose`,
-  `podman kube play`). Never use Docker or docker-compose. Start the VM with
-  `podman machine start` if a command can't reach it.
-- For any Python project, always use uv (`uv init`, `uv add`, `uv run`,
-  `.python-version`, `uv.lock`). Never use pip, pipx, pyenv, poetry or
-  the global python.
-- Never install anything system-wide (brew, global bun/cargo/go/uv tools)
-  without asking first; prefer project-local dependencies. If a new tool must
-  be installed, add it to `$STACK/Brewfile` too.
-- On macOS, prefer built-in tools and frameworks over third-party ones (e.g.
-  launchd over a process manager, Keychain over a secrets file).
+- Write all code, documentation and commit messages in English. Never use
+  another language.
+
+## Stack
+
+- If a project doesn't require a specific language or framework, prioritise Rust
+  (Swift for Mac apps).
+- JavaScript/TypeScript: always Bun (runtime, package manager, scripts, `bunx`).
+  Never Node, npm, npx, yarn or pnpm.
+- Python: always uv (`uv init`, `uv add`, `uv run`, `.python-version`,
+  `uv.lock`). Never pip, pipx, pyenv, poetry or the global python.
+- Containers: always Podman (`podman`, `podman compose`, `podman kube play`).
+  Never Docker or docker-compose. Run `podman machine start` if a command can't
+  reach the VM.
+
+## Code
+
 - Make the smallest change that fully solves the task: no abstractions, options,
   wrappers or "for later" code nobody asked for. Deleting beats adding.
 - Reuse what the codebase, the standard library or an installed dependency
-  already provides before writing new code; never add a dependency for a few lines.
+  already provides before writing new code; never add a dependency for a few
+  lines.
+
+## Environment
+
+- Never install anything system-wide (brew, global bun/cargo/go/uv tools)
+  without asking first; prefer project-local dependencies. If a new tool must be
+  installed, add it to `$STACK/Brewfile` too.
+- On macOS, prefer built-in tools and frameworks over third-party ones (e.g.
+  launchd over a process manager, Keychain over a secrets file).
+- Clone repositories into `~/Developer/<host>/<owner>/<repo>`.
 
 ## Teammates
 
@@ -34,20 +43,13 @@
 - Shut down each teammate once its result is collected and no follow-up is
   expected. Never leave idle teammate panes open.
 
-## Git Conventions
-
-If you need to commit something, you must always follow these rules and never
-deviate from them:
+## Git
 
 - All commits must be signed; if they aren't, there's a problem.
-- The `init: initial commit` must **ALWAYS** be the first commit for new
-  projects, and it must ONLY and ALWAYS consist of a README.md and a LICENSE file.
-- All commits must **ALWAYS** be conventional commits and as detailed as
-  possible, be atomic and self-contained.
-- Commit messages must NEVER be in any language other than English.
-- NEVER add `Co-authored-by: Claude <claude@anthropic.com>` to any commit or
-  Pull Request or any other form of authorship.
-- - Example: `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>` is prohibited.
-- Clone repositories into `~/Developer/<host>/<owner>/<repo>`.
-- Never change the git identity or signing config: it is set per host by `includeIf`
-  in `$STACK/config/git`.
+- Never change the git identity or signing config: it is set per host by
+  `includeIf` in `$STACK/config/git`.
+- The first commit of a new project is always `init: initial commit`, with only
+  a README.md and a LICENSE.
+- Commits are always conventional, detailed, atomic and self-contained.
+- Never add Claude as an author or co-author of any commit or pull request (e.g.
+  `Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`).
