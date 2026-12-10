@@ -23,6 +23,10 @@ brew "git-lfs"
 brew "go"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
+# Run local Kubernetes cluster in Docker
+brew "kind"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
 # Simple terminal UI for git commands
 brew "lazygit"
 # LLM inference in C/C++
@@ -31,6 +35,10 @@ brew "llama.cpp"
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Tool for managing OCI containers and pods
+brew "podman"
+# Alternative to docker-compose using podman
+brew "podman-compose"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Rust toolchain installer
