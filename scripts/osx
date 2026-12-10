@@ -9,7 +9,7 @@ help() {
 
   echo "OSX Utils"
   echo ""
-  echo "Usage: osx <help | app-id | audio-restart | bundle | dock | file | install | ip | update>"
+  echo "Usage: osx <help | app-id | audio-restart | bundle | dock | file | install | ip | uninstall | update>"
   echo ""
   echo "Commands:"
   echo "  help, h             Show this help"
@@ -20,6 +20,7 @@ help() {
   echo "  file, f             Hide or unhide a file from Finder"
   echo "  install, add        Install a Homebrew formula or cask and update the Brewfile"
   echo "  ip, i               Get the IP address"
+  echo "  uninstall, rm       Uninstall a Homebrew formula or cask (zapped) and update the Brewfile"
   echo "  update, u           Update Homebrew, casks, and system"
 }
 
@@ -155,6 +156,24 @@ install | add)
   ;;
 ip | i)
   ipconfig getifaddr en0
+  ;;
+uninstall | rm)
+  if [ -z "$2" ]; then
+    help "Usage: osx uninstall <name>"
+    exit 1
+  fi
+
+  if brew list --formula "$2" >/dev/null 2>&1; then
+    brew uninstall --formula "$2"
+  elif brew list --cask "$2" >/dev/null 2>&1; then
+    brew uninstall --cask --zap "$2"
+  else
+    help "$2 is not installed with Homebrew"
+    exit 1
+  fi
+
+  brew cleanup
+  bundle
   ;;
 update | u)
   brew update && brew upgrade && brew cleanup
