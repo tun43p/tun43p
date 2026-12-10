@@ -24,7 +24,9 @@ list() {
 open() {
   # "=" asks tmux for the exact name: without it "api" also matches "api-v2"
   if ! tmux has-session -t "=$1" 2>/dev/null; then
-    [ -n "$2" ] || { echo "Session $1 not found" >&2; exit 1; }
+    [ -n "$2" ] || {
+      echo "Session $1 not found" >&2; exit 1
+    }
     tmux new-session -d -s "$1" -c "$2" || exit 1
   fi
 
@@ -42,42 +44,44 @@ open_folder() {
 }
 
 case "$1" in
-  -h)
-    usage
-    ;;
-  -d)
-    [ -n "$2" ] || { echo "Usage: mux -d <session>" >&2; exit 1; }
-    tmux kill-session -t "=$2" && echo "Session $2 killed"
-    ;;
-  --list)
-    # internal: reloads the picker after ctrl-x / ctrl-r
-    list
-    ;;
-  --rename)
-    # internal: the picker's ctrl-r; on a folder line there is no session to rename
-    tmux has-session -t "=$2" 2>/dev/null || exit 0
-    printf 'Rename "%s" to: ' "$2"
-    read -r name
-    [ -z "$name" ] || tmux rename-session -t "=$2" "$name"
-    ;;
-  "")
-    # --nth=2: typing filters on the name, not on the "session"/"folder" label
-    selection=$(list | fzf --prompt='session: ' --delimiter="$tab" --nth=2 \
-      --header='enter: open | ctrl-x: kill session | ctrl-r: rename session' \
-      --bind="ctrl-x:execute-silent(tmux kill-session -t ={2})+reload('$0' --list)" \
-      --bind="ctrl-r:execute('$0' --rename {2})+reload('$0' --list)") || exit 0
+-h)
+  usage
+  ;;
+-d)
+  [ -n "$2" ] || {
+    echo "Usage: mux -d <session>" >&2; exit 1
+  }
+  tmux kill-session -t "=$2" && echo "Session $2 killed"
+  ;;
+--list)
+  # internal: reloads the picker after ctrl-x / ctrl-r
+  list
+  ;;
+--rename)
+  # internal: the picker's ctrl-r; on a folder line there is no session to rename
+  tmux has-session -t "=$2" 2>/dev/null || exit 0
+  printf 'Rename "%s" to: ' "$2"
+  read -r name
+  [ -z "$name" ] || tmux rename-session -t "=$2" "$name"
+  ;;
+"")
+  # --nth=2: typing filters on the name, not on the "session"/"folder" label
+  selection=$(list | fzf --prompt='session: ' --delimiter="$tab" --nth=2 \
+    --header='enter: open | ctrl-x: kill session | ctrl-r: rename session' \
+    --bind="ctrl-x:execute-silent(tmux kill-session -t ={2})+reload('$0' --list)" \
+    --bind="ctrl-r:execute('$0' --rename {2})+reload('$0' --list)") || exit 0
 
-    name=${selection#*"$tab"}
-    case "$selection" in
-      "session$tab"*) open "$name" ;;
-      *) case "$name" in
-           "~/"*) open_folder "$HOME/${name#"~/"}" ;;
-           *) open_folder "$name" ;;
-         esac ;;
-    esac
-    ;;
-  *)
-    folder=$(zoxide query -- "$@") || exit 1
-    open_folder "$folder"
-    ;;
+  name=${selection#*"$tab"}
+  case "$selection" in
+  "session$tab"*) open "$name" ;;
+  *) case "$name" in
+    "~/"*) open_folder "$HOME/${name#"~/"}" ;;
+    *) open_folder "$name" ;;
+    esac ;;
+  esac
+  ;;
+*)
+  folder=$(zoxide query -- "$@") || exit 1
+  open_folder "$folder"
+  ;;
 esac

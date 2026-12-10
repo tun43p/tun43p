@@ -34,7 +34,7 @@ fi
 # user; if it is the Splice username instead, set SPLICE_USER.
 settings_dir="$state_dir/users/default/${SPLICE_USER:-$USER}"
 mkdir -p "$settings_dir"
-[[ -e "$state_dir/appState.json" ]] || echo '{}' > "$state_dir/appState.json"
-printf '{"splice_folder":"%s"}\n' "$target" > "$settings_dir/settings.json"
+[[ -e "$state_dir/appState.json" ]] || echo '{}' >"$state_dir/appState.json"
+printf '{"splice_folder":"%s"}\n' "$target" >"$settings_dir/settings.json"
 
 echo "OK: splice_folder -> $target. Relaunch Live and check that $old does not come back."

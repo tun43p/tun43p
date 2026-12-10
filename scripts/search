@@ -1,17 +1,17 @@
 #!/bin/sh
 
 # Usage: search <pattern> [path]
-# Find files or an occurence in files 
+# Find files or an occurence in files
 
 set -e
 if [ -z "$1" ]; then
-    echo "Usage: search <pattern> [path] --rg" >&2
-    exit 1
+  echo "Usage: search <pattern> [path] --rg" >&2
+  exit 1
 fi
 
 if ! command -v rg >/dev/null 2>&1; then
-    echo "search: ripgrep (rg) is required" >&2
-    exit 1
+  echo "search: ripgrep (rg) is required" >&2
+  exit 1
 fi
 
 echo "Find $1 file names"

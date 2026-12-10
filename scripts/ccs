@@ -43,7 +43,10 @@ sessions() {
 }
 
 list() {
-  { printf 'STATUS\tNAME\tPID\tSTARTED\tVERSION\tSESSION\tDIR\n'; sessions; } |
+  {
+    printf 'STATUS\tNAME\tPID\tSTARTED\tVERSION\tSESSION\tDIR\n'
+    sessions
+  } |
     sed "s|$HOME/|~/|" | column -t -s "$tab" |
     sed "1s/.*/$bold&$off/; s/^busy/${yellow}busy$off/; s/^idle/${green}idle$off/; s/^dead/${red}dead$off/"
 }
@@ -62,14 +65,16 @@ folders() {
 }
 
 tmp() {
-  [ -d "$tmp_dir" ] || { echo "$tmp_dir does not exist"; return 0; }
+  [ -d "$tmp_dir" ] || {
+    echo "$tmp_dir does not exist"; return 0
+  }
   names=$(sessions | awk -F "$tab" '{ print $6 "\t" $2 " (" $1 ")" }')
   du -h -d 2 -- "$tmp_dir" | LC_ALL=C sort -t "$tab" -k2 | while IFS="$tab" read -r size path; do
     rel=${path#"$tmp_dir"}
     case $rel in
-      "") label=$path ;;
-      /*/*) label="    ${rel##*/}" ;;
-      *) label="  ${rel#/}" ;;
+    "") label=$path ;;
+    /*/*) label="    ${rel##*/}" ;;
+    *) label="  ${rel#/}" ;;
     esac
     note=$(printf '%s\n' "$names" | awk -F "$tab" -v id="${path##*/}" '$1 == id { print $2 }')
     printf '%6s  %s%s\n' "$size" "$label" "${note:+  $dim$note$off}"
@@ -77,7 +82,9 @@ tmp() {
 }
 
 clean() {
-  [ -d "$tmp_dir" ] || { echo "Nothing to clean"; return 0; }
+  [ -d "$tmp_dir" ] || {
+    echo "Nothing to clean"; return 0
+  }
   # ids and versions of the running sessions
   live=$(sessions | awk -F "$tab" '$1 != "dead" { print $6; print $5 }')
 
@@ -92,7 +99,9 @@ clean() {
     done
   fi
 
-  [ -e "$1" ] || { echo "Nothing to clean"; return 0; }
+  [ -e "$1" ] || {
+    echo "Nothing to clean"; return 0
+  }
   du -sh -- "$@" | sed "s|$tmp_dir/||"
   printf 'Delete? [y/N] '
   read -r answer
