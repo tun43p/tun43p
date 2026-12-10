@@ -1,0 +1,34 @@
+#!/bin/sh
+# Claude Code status line, segments shown only when they carry information:
+# name · model (effort) · dir (branch*, worktree, MR/PR) · +added −removed · duration · ctx % · 5h % (reset) · 7d %
+
+input=$(cat)
+get() { printf '%s' "$input" | jq -r "$1"; }
+
+dir=$(get '.workspace.current_dir')
+branch=$(git -C "$dir" branch --show-current 2>/dev/null)
+[ -n "$(git -C "$dir" status --porcelain 2>/dev/null | head -1)" ] && branch="$branch*"
+
+name=$(get '.session_name // empty')
+effort=$(get '.effort.level // empty')
+worktree=$(get '.workspace.git_worktree // empty')
+pr=$(get 'if .pr.number then (if .pr.kind == "mr" then "!" else "#" end) + (.pr.number | tostring) else empty end')
+added=$(get '.cost.total_lines_added // 0')
+removed=$(get '.cost.total_lines_removed // 0')
+# wall-clock minutes since the session started, as 12m or 1h5m
+duration=$(get '.cost.total_duration_ms // 0 | . / 60000 | floor | if . >= 60 then "\(. / 60 | floor)h\(. % 60)m" elif . > 0 then "\(.)m" else empty end')
+context=$(get '.context_window.used_percentage // 0 | floor')
+five=$(get '.rate_limits.five_hour.used_percentage // empty | floor')
+reset=$(get '.rate_limits.five_hour.resets_at // empty | strflocaltime("%H:%M")')
+seven=$(get '.rate_limits.seven_day.used_percentage // empty | floor')
+
+line="${name:+$name · }$(get '.model.display_name')${effort:+ ($effort)} · ${dir##*/}${branch:+ ($branch)}"
+[ -n "$worktree" ] && line="$line [$worktree]"
+[ -n "$pr" ] && line="$line $pr"
+[ "$added$removed" != "00" ] && line="$line · +$added −$removed"
+[ -n "$duration" ] && line="$line · $duration"
+line="$line · ctx ${context}%"
+[ -n "$five" ] && line="$line · 5h ${five}%${reset:+ ↻$reset}"
+# shortcut: the weekly limit only matters once it is half used
+[ -n "$seven" ] && [ "$seven" -ge 50 ] && line="$line · 7d ${seven}%"
+printf '%s\n' "$line"
