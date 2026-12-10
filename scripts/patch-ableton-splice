@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
 # Moves the root folder of Ableton Live's Splice engine out of ~/Splice.
-# Usage: patch-ableton-splice [target folder]   (default: ~/Music/Ableton/User Library/Splice)
+# Usage: patch-ableton-splice [target folder]   (default: ~/Music/Splice)
 #
 # The engine only falls back to ~/Splice when it finds no Splice Desktop state, so this
 # script fakes the minimal state it looks for: appState.json plus settings.json.
 set -euo pipefail
 
-target="${1:-$HOME/Music/Ableton/User Library/Splice}"
+target="${1:-$HOME/Music/Splice}"
 old="$HOME/Splice"
 state_dir="$HOME/Library/Application Support/com.splice.Splice"
 
