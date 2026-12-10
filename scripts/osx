@@ -9,7 +9,7 @@ help() {
 
   echo "OSX Utils"
   echo ""
-  echo "Usage: osx <help | app-id | audio-restart | bundle | dock | file | ip | update>"
+  echo "Usage: osx <help | app-id | audio-restart | bundle | dock | file | install | ip | update>"
   echo ""
   echo "Commands:"
   echo "  help, h             Show this help"
@@ -18,8 +18,13 @@ help() {
   echo "  bundle, b           Save installed Homebrew packages to \$STACK/Brewfile"
   echo "  dock, d             Update the Dock settings"
   echo "  file, f             Hide or unhide a file from Finder"
+  echo "  install, add        Install a Homebrew formula or cask and update the Brewfile"
   echo "  ip, i               Get the IP address"
   echo "  update, u           Update Homebrew, casks, and system"
+}
+
+bundle() {
+  brew bundle dump --file="${STACK:?STACK is not set}/Brewfile" --force
 }
 
 help_dock() {
@@ -75,7 +80,7 @@ audio-restart | ar)
   sudo killall coreaudiod
   ;;
 bundle | b)
-  brew bundle dump --file="${STACK:?STACK is not set}/Brewfile" --force
+  bundle
   ;;
 dock | d)
   if [ -z "$2" ]; then
@@ -139,6 +144,14 @@ file | f)
     exit 1
     ;;
   esac
+  ;;
+install | add)
+  if [ -z "$2" ]; then
+    help "Usage: osx install <name>"
+    exit 1
+  fi
+
+  brew install "$2" && bundle
   ;;
 ip | i)
   ipconfig getifaddr en0
