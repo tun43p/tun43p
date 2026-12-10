@@ -26,6 +26,21 @@
   already provides before writing new code; never add a dependency for a few
   lines.
 
+## Neovim
+
+- I code in Neovim (`$STACK/config/nvim`), which formats on save and lints as
+  I type: saving a file you edited must change nothing and show no new
+  diagnostic. After editing, run the formatter and linter Neovim uses for that
+  filetype (`lua/plugins/conform.lua`, `lua/plugins/lint.lua`, plus shellcheck
+  and ruff run by their LSPs) and fix what they report. Mason installs them in
+  `~/.local/share/nvim/mason/bin`, on PATH. A project's own formatter config or
+  scripts take precedence.
+- Filetypes formatted by their LSP: `cargo fmt`, `zig fmt`, `taplo fmt`; for C,
+  follow the project's `.clang-format` (no CLI installed).
+- When connected to Neovim (`/ide`, or Claude opened from it), also check
+  `mcp__ide__getDiagnostics` after editing: Neovim's own LSP diagnostics, for
+  open buffers only.
+
 ## Environment
 
 - Never install anything system-wide (brew, global bun/cargo/go/uv tools)
