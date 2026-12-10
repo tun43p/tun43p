@@ -67,8 +67,6 @@ cask "claude-code"
 cask "cleanmymac"
 # Voice and text chat software
 cask "discord"
-# App to build and share containerised applications and microservices
-cask "docker-desktop"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
 # Wallet desktop application to maintain multiple cryptocurrencies
