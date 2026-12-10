@@ -63,6 +63,27 @@ vim.opt.shiftwidth = 2
 -- always use spaces instead of tabes
 vim.opt.expandtab = true
 
+-- per filetype, the indent its formatter writes (tabs shown 4 wide); the rest is 2 spaces as above
+local indent = {
+	go = { tabs = true, width = 4 }, -- gofumpt
+	lua = { tabs = true, width = 4 }, -- stylua
+	python = { width = 4 }, -- ruff
+	rust = { width = 4 }, -- rustfmt
+	zig = { width = 4 }, -- zig fmt
+	markdown = { width = 2 }, -- prettier; the runtime ftplugin sets 4
+	swift = { width = 2 }, -- swift format; the runtime ftplugin sets 4
+}
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = vim.tbl_keys(indent),
+	callback = function(args)
+		local i = indent[args.match]
+		vim.bo[args.buf].expandtab = not i.tabs
+		vim.bo[args.buf].tabstop = i.width
+		vim.bo[args.buf].shiftwidth = i.width
+		vim.bo[args.buf].softtabstop = i.width
+	end,
+})
+
 -- enable code wrap and
 
 -- setup line breaks
