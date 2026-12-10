@@ -5,11 +5,6 @@ if [[ -d "/opt/homebrew" ]]; then
     FPATH="/opt/homebrew/share/zsh/site-functions:$FPATH"
 fi
 
-# Docker completions (Docker Desktop's CLI is not from Homebrew)
-if [[ -d "$HOME/.docker/completions" ]]; then
-    FPATH="$HOME/.docker/completions:$FPATH"
-fi
-
 # Enable programmable completion
 autoload -Uz compinit
 compinit
@@ -55,8 +50,8 @@ alias mv='mv -i'
 alias tf="terraform"
 
 # Go to work directories
-alias dev="cd $DEVELOPER"
-alias cloud="cd $ICLOUD"
+alias dev='cd "$DEVELOPER"'
+alias cloud='cd "$ICLOUD"'
 
 # Reload zsh alias
 alias reload='exec zsh'
@@ -137,4 +132,3 @@ if [[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
     source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
 
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"

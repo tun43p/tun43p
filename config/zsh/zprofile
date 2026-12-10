@@ -68,7 +68,6 @@ PATH="$RUSTUP_DIR/bin:$PATH"
 PATH="$CARGO_DIR/bin:$PATH"
 PATH="$GOPATH/bin:$PATH"
 PATH="$BUN_INSTALL/bin:$PATH"
-PATH="$HOME/.docker/bin:$PATH"
 
 export PATH
 
