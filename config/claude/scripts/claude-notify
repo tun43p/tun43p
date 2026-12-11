@@ -7,19 +7,22 @@ field() { jq -r "$1 // empty" <<<"$payload" }
 # a question also raises a permission_prompt about six seconds later: this marker lets us skip that one
 asked=${TMPDIR:-/tmp}/claude-notify-$(field .session_id)
 
+# Sounds ship with macOS
+tones=/System/Library/PrivateFrameworks/ToneLibrary.framework/Versions/A/Resources/AlertTones
+
 case "$(field .hook_event_name):$(field .notification_type)" in
-    Stop:*)                         kind="Tâche terminée"     sound=gta-v-notification message=$(field .last_assistant_message) ;;
-    StopFailure:*)                  kind="Erreur"             sound=windows-error message="$(field .last_assistant_message) $(field .error_details)" ;;
+    Stop:*)                         kind="Tâche terminée"     sound=$tones/Modern/Complete.m4r message=$(field .last_assistant_message) ;;
+    StopFailure:*)                  kind="Erreur"             sound=/System/Library/Sounds/Basso.aiff message="$(field .last_assistant_message) $(field .error_details)" ;;
     # AskUserQuestion / ExitPlanMode: Claude is blocked until answered
-    PreToolUse:*)                   kind="Question en attente" sound=metal-gear-solid; touch $asked
+    PreToolUse:*)                   kind="Question en attente" sound=$tones/Text-Message-Acknowledgement-QuestionMark.caf; touch $asked
                                     message=$(field '.tool_input.questions[0].question // "Plan à valider"') ;;
-    Notification:permission_prompt) kind="Permission requise" sound=shocked
+    Notification:permission_prompt) kind="Permission requise" sound=$tones/Modern/Input.m4r
                                     recent=($asked(Nms-15)); (( $#recent )) && exit 0 ;;
-    Notification:idle_prompt)       kind="En attente de toi"  sound=correct ;;
+    Notification:idle_prompt)       kind="En attente de toi"  sound=$tones/Modern/Bamboo.m4r ;;
     Notification:(elicitation_dialog|elicitation_url_dialog|agent_needs_input))
-                                    kind="Question en attente" sound=metal-gear-solid ;;
+                                    kind="Question en attente" sound=$tones/Text-Message-Acknowledgement-QuestionMark.caf ;;
     Notification:(elicitation_complete|elicitation_response)) exit 0 ;;
-    *)                              kind="Notification"       sound=gta-v-notification ;;
+    *)                              kind="Notification"       sound=$tones/Modern/Complete.m4r ;;
 esac
 
 
@@ -43,4 +46,4 @@ notifier="$HOME/Applications/Claude Code Notifier.app/Contents/MacOS/terminal-no
 print -r -- ${message:-$kind} | $notifier -title "Claude Code · ${$(field .cwd):t}" -subtitle $kind \
     -group "$(field .session_id)" -execute $click >/dev/null 2>&1 &!
 
-afplay ${0:A:h:h:h:h}/assets/audio/$sound.aiff >/dev/null 2>&1 &!
+afplay $sound >/dev/null 2>&1 &!
