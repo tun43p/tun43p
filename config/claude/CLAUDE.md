@@ -39,9 +39,6 @@
   tabs) unless an `.editorconfig` exists. zsh files are not formatted.
 - Filetypes formatted by their LSP: `cargo fmt`, `zig fmt`, `taplo fmt`; for C,
   follow the project's `.clang-format` (no CLI installed).
-- When connected to Neovim (`/ide`, or Claude opened from it), also check
-  `mcp__ide__getDiagnostics` after editing: Neovim's own LSP diagnostics, for
-  open buffers only.
 
 ## Environment
 
