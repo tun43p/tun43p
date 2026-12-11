@@ -79,10 +79,6 @@ local function open(repo)
 	end
 
 	-- one project per Neovim: stop what belongs to the project we leave.
-	-- Claude first, through the plugin, so its link to the editor restarts on the new folder below
-	pcall(vim.cmd, "ClaudeCodeClose")
-	pcall(vim.cmd, "ClaudeCodeStop")
-
 	-- close all file buffers and terminals (deleting a terminal buffer kills its shell)
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 		if vim.api.nvim_buf_is_loaded(buf) then
@@ -104,9 +100,6 @@ local function open(repo)
 
 	-- change global cwd (neo-tree follows via bind_to_cwd)
 	vim.cmd("cd " .. vim.fn.fnameescape(path))
-
-	-- the plugin records the working folder when its server starts: restart it on the new one
-	pcall(vim.cmd, "ClaudeCodeStart")
 
 	-- refresh neo-tree on new root
 	require("neo-tree.command").execute({ action = "focus", dir = path })

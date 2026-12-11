@@ -131,8 +131,8 @@ if #bells > 0 then
 	vim.o.belloff = table.concat(bells, ",")
 end
 
--- reload buffers changed on disk: Claude edits files while we stay inside the same Neovim
--- shortcut: no refresh while typing in the Claude terminal, only on leaving it or going idle; add a file watcher if that ever matters
+-- reload buffers changed on disk: Claude edits files from another tmux pane
+-- shortcut: no refresh while typing in a terminal, only on leaving it or going idle; add a file watcher if that ever matters
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeave" }, {
 	callback = function()
 		-- :checktime is an error inside the command-line window (q:)

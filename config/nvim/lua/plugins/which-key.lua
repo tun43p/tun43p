@@ -14,7 +14,6 @@ function M.config()
 		spec = {
 			{
 				mode = { "n", "x" },
-				{ "<leader>c", group = "Claude" },
 				{ "<leader>f", group = "Find" },
 				{ "<leader>g", group = "Git" },
 				{ "<leader>gh", group = "Hunks" },

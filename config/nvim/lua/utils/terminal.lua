@@ -1,6 +1,6 @@
 local M = {}
 
--- keys shared by every terminal we open: shells and the Claude panel (plugins/claudecode.lua)
+-- keys shared by every terminal we open
 function M.keys(buf)
 	-- keep terminals out of bufferline and <C-n>/<C-p> buffer cycling
 	vim.bo[buf].buflisted = false
@@ -27,15 +27,6 @@ function M.open(where)
 	vim.cmd(where)
 	vim.cmd.terminal()
 	M.keys(vim.api.nvim_get_current_buf())
-end
-
--- the whole workspace in one go: a shell under the editor, Claude on the right
-function M.ide()
-	M.open("belowright 15split")
-	vim.cmd.wincmd("p")
-	-- opening the shell queued a :startinsert (core/settings.lua) that would now land in the editor
-	vim.cmd.stopinsert()
-	vim.cmd("ClaudeCode")
 end
 
 return M

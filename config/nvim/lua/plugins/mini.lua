@@ -68,7 +68,7 @@ function M.config()
 	-- cursorword
 	require("mini.cursorword").setup({ delay = 100 })
 
-	-- map: opened on demand, the floating map would otherwise cover the Claude split on the right
+	-- map: opened on demand
 	local map = require("mini.map")
 	map.setup({
 		-- braille: the default sextant glyphs are in no macOS font

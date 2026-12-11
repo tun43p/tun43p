@@ -25,7 +25,6 @@ local plugin_modules = {
 	"conform",
 	"lint",
 	"todo-comments",
-	"claudecode",
 	"render-markdown",
 }
 

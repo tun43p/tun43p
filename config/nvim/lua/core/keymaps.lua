@@ -56,7 +56,7 @@ vim.keymap.set("x", "<s-tab>", "<gv", { desc = "Remove a tabulation" })
 vim.cmd("xnoremap <silent> y y`]")
 vim.cmd("nnoremap <silent> p p`]")
 
--- clean search highlight with <Esc> (<leader>c is the Claude prefix, see plugins/claudecode.lua)
+-- clean search highlight with <Esc>
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clean search highlight" })
 
 -- jump to with cursor at middle of the screen
@@ -81,6 +81,3 @@ end, { desc = "Terminal on the right" })
 vim.keymap.set("n", "<leader>tb", function()
 	require("utils.terminal").open("tab split")
 end, { desc = "Terminal in a new tab" })
-vim.keymap.set("n", "<leader>w", function()
-	require("utils.terminal").ide()
-end, { desc = "Workspace: shell below, Claude on the right" })
