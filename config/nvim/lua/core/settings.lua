@@ -70,8 +70,8 @@ local indent = {
 	python = { width = 4 }, -- ruff
 	rust = { width = 4 }, -- rustfmt
 	zig = { width = 4 }, -- zig fmt
+	swift = { width = 4 }, -- swift format; the runtime ftplugin sets 4
 	markdown = { width = 2 }, -- prettier; the runtime ftplugin sets 4
-	swift = { width = 2 }, -- swift format; the runtime ftplugin sets 4
 }
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = vim.tbl_keys(indent),

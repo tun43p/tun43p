@@ -5,7 +5,7 @@
   "attribution": {
     "sessionUrl": false
   },
-  "model": "opus",
+  "model": "fable",
   "hooks": {
     "Stop": [
       {
@@ -71,11 +71,16 @@
       "effortLevel": "medium"
     }
   },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "skipWorkflowUsageWarning": true,
   "theme": "custom:bavella",
   "preferredNotifChannel": "terminal_bell",
   "switchModelsOnFlag": true,
   "teammateMode": "auto",
   "remoteControlAtStartup": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "voiceEnabled": true
 }
