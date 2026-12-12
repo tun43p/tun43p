@@ -1,6 +1,10 @@
 tap "hashicorp/tap"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
 brew "bun"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Official CLI for the Cloudflare API and developer platform
+brew "cloudflare-cli"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
 brew "cloudflared"
 # Modern, maintained replacement for ls
@@ -33,8 +37,6 @@ brew "lazygit"
 brew "llama.cpp"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
 # Tool for managing OCI containers and pods
 brew "podman"
 # Alternative to docker-compose using podman
@@ -77,6 +79,8 @@ cask "cleanmymac"
 cask "discord"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Web browser
+cask "google-chrome"
 # Wallet desktop application to maintain multiple cryptocurrencies
 cask "ledger-wallet"
 # Mesh VPN based on WireGuard
